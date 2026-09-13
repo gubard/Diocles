@@ -12,9 +12,9 @@ public sealed partial class ToDoTreeViewModel : ViewModelBase, IInit
     public ToDoTreeViewModel(
         IToDoUiCache toDoUiCache,
         IToDoUiService toDoUiService,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _toDoUiService = toDoUiService;
         Roots = toDoUiCache.Roots;

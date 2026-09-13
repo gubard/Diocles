@@ -10,13 +10,13 @@ using CommunityToolkit.Mvvm.Input;
 using Diocles.Helpers;
 using Diocles.Models;
 using Diocles.Services;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Models;
 using Gaia.Services;
 using Hestia.Contract.Helpers;
 using Hestia.Contract.Models;
 using Hestia.Contract.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Generator;
 using Inanna.Helpers;
 using Inanna.Models;
@@ -32,11 +32,11 @@ namespace Diocles.Ui;
 [EditNotify]
 public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, IToDo, IInit, ISave
 {
-    public static IEnumerable<PackIconMaterialDesignKind> Icons => IconsList;
+    public static IEnumerable<Symbol> Icons => IconsList;
 
     static ToDoParametersViewModel()
     {
-        IconsList = [PackIconMaterialDesignKind.None, PackIconMaterialDesignKind.FoodBank];
+        IconsList = [Symbol.HomeEmpty, Symbol.Food];
     }
 
     public ToDoParametersViewModel(
@@ -51,11 +51,11 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
         IStringFormater stringFormater,
         IDialogService dialogService,
         IToDoUiService toDoUiService,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         ICommandFactory commandFactory,
         IHashService<byte[], string> hashService
     )
-        : base(validationMode, isShowEdit, safeExecuteWrapper)
+        : base(validationMode, isShowEdit, services)
     {
         _filesDir = string.Empty;
         _files = new();
@@ -109,11 +109,11 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
         IStringFormater stringFormater,
         IDialogService dialogService,
         IToDoUiService toDoUiService,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         ICommandFactory commandFactory,
         IHashService<byte[], string> hashService
     )
-        : base(validationMode, isShowEdit, safeExecuteWrapper)
+        : base(validationMode, isShowEdit, services)
     {
         _filesDir = $"{item.Id}/ToDo";
         _files = fileStorageUiCache.GetFiles(_filesDir);
@@ -207,7 +207,7 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
     public partial DescriptionType DescriptionType { get; set; }
 
     [ObservableProperty]
-    public partial PackIconMaterialDesignKind Icon { get; set; }
+    public partial Symbol Icon { get; set; }
 
     [ObservableProperty]
     public partial Color Color { get; set; }
@@ -458,7 +458,7 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
         }
     }
 
-    private static readonly AvaloniaList<PackIconMaterialDesignKind> IconsList;
+    private static readonly AvaloniaList<Symbol> IconsList;
 
     private readonly AvaloniaList<FileObjectNotify> _files;
     private readonly AvaloniaList<DayOfYear> _annuallyDays;
@@ -534,40 +534,37 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
                 var addBarcodeFile = _factory.CreateAddBarcodeFile();
 
                 return _dialogService.ShowMessageBoxAsync(
+                    _appResourceService
+                        .GetResource<string>("Lang.GenerateLinearBarcode")
+                        .DispatchToDialogHeader(),
+                    addBarcodeFile,
+                    ct,
                     new(
-                        _appResourceService
-                            .GetResource<string>("Lang.GenerateLinearBarcode")
-                            .DispatchToDialogHeader(),
-                        addBarcodeFile,
-                        SafeExecuteWrapper,
-                        new(
-                            _appResourceService.GetResource<string>("Lang.AddBarcode"),
-                            _commandFactory.CreateCommand(async c =>
+                        _appResourceService.GetResource<string>("Lang.AddBarcode"),
+                        _commandFactory.CreateCommand(async c =>
+                        {
+                            await using var stream =
+                                addBarcodeFile.LinearBarcodeGenerator.Barcode.GetPngStream();
+
+                            await _dialogService.CloseMessageBoxAsync(c);
+                            var data = stream.ToByteSpan().ToArray();
+
+                            var file = new FileObjectNotify(Guid.NewGuid())
                             {
-                                await using var stream =
-                                    addBarcodeFile.LinearBarcodeGenerator.Barcode.GetPngStream();
+                                Name = $"{addBarcodeFile.FileName}.png",
+                                Data = data,
+                                Description = string.Empty,
+                                Dir = _filesDir,
+                                Status = FileObjectNotifyStatus.Added,
+                                Hash = _hashService.ComputeHash(data),
+                            };
 
-                                await _dialogService.CloseMessageBoxAsync(c);
-                                var data = stream.ToByteSpan().ToArray();
-
-                                var file = new FileObjectNotify(Guid.NewGuid())
-                                {
-                                    Name = $"{addBarcodeFile.FileName}.png",
-                                    Data = data,
-                                    Description = string.Empty,
-                                    Dir = _filesDir,
-                                    Status = FileObjectNotifyStatus.Added,
-                                    Hash = _hashService.ComputeHash(data),
-                                };
-
-                                Dispatcher.UIThread.Post(() => _files.Add(file));
-                            }),
-                            null,
-                            DialogButtonType.Primary
-                        ),
-                        _dialogService.CancelButton
+                            Dispatcher.UIThread.Post(() => _files.Add(file));
+                        }),
+                        null,
+                        DialogButtonType.Primary
                     ),
-                    ct
+                    _dialogService.CancelButton
                 );
             },
             ct

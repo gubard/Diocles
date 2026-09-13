@@ -7,11 +7,8 @@ namespace Diocles.Ui;
 
 public sealed partial class AddBarcodeFileViewModel : ViewModelBase
 {
-    public AddBarcodeFileViewModel(
-        IInannaViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper
-    )
-        : base(safeExecuteWrapper)
+    public AddBarcodeFileViewModel(IInannaViewModelFactory factory, ViewModelServices services)
+        : base(services)
     {
         LinearBarcodeGenerator = factory.CreateLinearBarcodeGenerator();
         _fileName = "barcode";

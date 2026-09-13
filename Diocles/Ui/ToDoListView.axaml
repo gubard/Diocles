@@ -6,14 +6,14 @@
              xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
              xmlns:m="clr-namespace:Diocles.Models"
              xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
-             xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
+             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Diocles.Ui.ToDoListView"
              x:DataType="ui:ToDoListViewModel">
     <Grid RowDefinitions="Auto,*">
         <StackPanel Classes="horizontal">
             <StackPanel.Styles>
-                <Style Selector=":is(TopLevel):extra-small c|EnumSelectorControl">
+                <Style Selector=":is(TopLevel):extra-small ListBox">
                     <Setter Property="Template">
                         <ControlTemplate>
                             <ComboBox x:Name="PART_SelectingItemsControl" MinWidth="{TemplateBinding MinWidth}" />
@@ -24,12 +24,12 @@
 
             <StackPanel>
                 <TextBlock Classes="field" Text="{DynamicResource Lang.GroupBy}" />
-                <c:EnumSelectorControl SelectedEnum="{Binding GroupBy}" />
+                <ListBox SelectedItem="{Binding GroupBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}" />
             </StackPanel>
 
             <StackPanel>
                 <TextBlock Classes="field" Text="{DynamicResource Lang.OrderBy}" />
-                <c:EnumSelectorControl SelectedEnum="{Binding OrderBy}" />
+                <ListBox SelectedItem="{Binding OrderBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}" />
             </StackPanel>
         </StackPanel>
 

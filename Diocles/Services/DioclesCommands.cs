@@ -3,11 +3,11 @@ using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using Diocles.Models;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Models;
 using Gaia.Services;
 using Hestia.Contract.Models;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
@@ -104,15 +104,13 @@ public sealed class DioclesCommands : Commands
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                return dialogService.ShowMessageBoxAsync(
                     header,
                     content,
-                    safeExecuteWrapper,
+                    ct,
                     deleteButton,
                     dialogService.CancelButton
                 );
-
-                return dialogService.ShowMessageBoxAsync(dialog, ct);
             }
         );
 
@@ -186,15 +184,13 @@ public sealed class DioclesCommands : Commands
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                await dialogService.ShowMessageBoxAsync(
                     header,
                     viewModel,
-                    safeExecuteWrapper,
+                    ct,
                     button,
                     dialogService.CancelButton
                 );
-
-                await dialogService.ShowMessageBoxAsync(dialog, ct);
             }
         );
 
@@ -254,15 +250,13 @@ public sealed class DioclesCommands : Commands
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                return dialogService.ShowMessageBoxAsync(
                     header,
                     content,
-                    safeExecuteWrapper,
+                    ct,
                     button,
                     dialogService.CancelButton
                 );
-
-                return dialogService.ShowMessageBoxAsync(dialog, ct);
             }
         );
 
@@ -410,15 +404,13 @@ public sealed class DioclesCommands : Commands
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                return dialogService.ShowMessageBoxAsync(
                     header,
                     viewModel,
-                    safeExecuteWrapper,
+                    ct,
                     button,
                     dialogService.CancelButton
                 );
-
-                return dialogService.ShowMessageBoxAsync(dialog, ct);
             }
         );
 
@@ -472,15 +464,13 @@ public sealed class DioclesCommands : Commands
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                return dialogService.ShowMessageBoxAsync(
                     header,
                     viewModel,
-                    safeExecuteWrapper,
+                    ct,
                     button,
                     dialogService.CancelButton
                 );
-
-                return dialogService.ShowMessageBoxAsync(dialog, ct);
             }
         );
 
@@ -518,15 +508,13 @@ public sealed class DioclesCommands : Commands
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                return dialogService.ShowMessageBoxAsync(
                     header,
                     viewModel,
-                    safeExecuteWrapper,
+                    ct,
                     button,
                     dialogService.CancelButton
                 );
-
-                return dialogService.ShowMessageBoxAsync(dialog, ct);
             }
         );
 
@@ -570,15 +558,13 @@ public sealed class DioclesCommands : Commands
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                return dialogService.ShowMessageBoxAsync(
                     header,
                     viewModel,
-                    safeExecuteWrapper,
+                    ct,
                     button,
                     dialogService.CancelButton
                 );
-
-                return dialogService.ShowMessageBoxAsync(dialog, ct);
             }
         );
 
@@ -614,15 +600,13 @@ public sealed class DioclesCommands : Commands
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                return dialogService.ShowMessageBoxAsync(
                     header,
                     edit,
-                    safeExecuteWrapper,
+                    ct,
                     button,
                     dialogService.CancelButton
                 );
-
-                return dialogService.ShowMessageBoxAsync(dialog, ct);
             }
         );
     }
@@ -648,26 +632,26 @@ public sealed class DioclesCommands : Commands
                 _showDeleteToDosCommand.Value,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.Delete"),
-                PackIconMaterialDesignKind.Delete,
+                Symbol.Delete,
                 ButtonType.Danger
             ),
             new(
                 _showEditToDosCommand.Value,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.Edit"),
-                PackIconMaterialDesignKind.Edit
+                Symbol.Edit
             ),
             new(
                 _showChangesParentCommand.Value,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.ChangeParent"),
-                PackIconMaterialDesignKind.AccountTree
+                Symbol.TreeEvergreen
             ),
             new(
                 _showClonesCommand.Value,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.Clone"),
-                PackIconMaterialDesignKind.CopyrightOutline
+                Symbol.Insert
             ),
         };
     }
@@ -680,31 +664,31 @@ public sealed class DioclesCommands : Commands
                 ShowEditToDoCommand,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.Edit"),
-                PackIconMaterialDesignKind.Edit
+                Symbol.Edit
             ),
             new(
                 SwitchFavoriteCommand,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.IsFavorite"),
-                PackIconMaterialDesignKind.Favorite
+                Symbol.ThumbLike
             ),
             new(
                 ShowChangeParentCommand,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.ChangeParent"),
-                PackIconMaterialDesignKind.AccountTree
+                Symbol.TreeEvergreen
             ),
             new(
                 ShowCloneCommand,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.Clone"),
-                PackIconMaterialDesignKind.CopyrightOutline
+                Symbol.Insert
             ),
             new(
                 ShowDeleteToDoCommand,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.Delete"),
-                PackIconMaterialDesignKind.Delete,
+                Symbol.Delete,
                 ButtonType.Danger
             ),
         };

@@ -59,7 +59,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
             commands,
             multiCommands,
             _serviceProvider.GetService<IInannaViewModelFactory>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<DioclesCommands>()
         );
     }
@@ -76,7 +76,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
             _serviceProvider.GetService<IFileStorageUiService>(),
             _serviceProvider.GetService<IObjectStorage>(),
             _serviceProvider.GetService<DioclesCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -85,7 +85,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
         return new(
             item,
             _serviceProvider.GetService<IInannaViewModelFactory>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<DioclesCommands>()
         );
     }
@@ -94,7 +94,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
     {
         return new(
             _serviceProvider.GetService<IInannaViewModelFactory>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -113,13 +113,13 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
             _serviceProvider.GetService<IWeberViewModelFactory>(),
             _serviceProvider.GetService<InannaCommands>(),
             _serviceProvider.GetService<DioclesCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
     public ChangeParentToDoViewModel CreateChangeParentToDo()
     {
-        return new(this, _serviceProvider.GetService<ISafeExecuteWrapper>());
+        return new(this, _serviceProvider.GetService<ViewModelServices>());
     }
 
     public RootToDosViewModel CreateRootToDos()
@@ -134,7 +134,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
             _serviceProvider.GetService<IObjectStorage>(),
             _serviceProvider.GetService<IFileStorageUiService>(),
             _serviceProvider.GetService<DioclesCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -143,7 +143,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
         return new(
             _serviceProvider.GetService<IToDoUiCache>(),
             _serviceProvider.GetService<IToDoUiService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 
@@ -165,7 +165,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
             _serviceProvider.GetService<IStringFormater>(),
             _serviceProvider.GetService<IDialogService>(),
             _serviceProvider.GetService<IToDoUiService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<ICommandFactory>(),
             _serviceProvider.GetService<IHashService<byte[], string>>()
         );
@@ -190,7 +190,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
             _serviceProvider.GetService<IStringFormater>(),
             _serviceProvider.GetService<IDialogService>(),
             _serviceProvider.GetService<IToDoUiService>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>(),
+            _serviceProvider.GetService<ViewModelServices>(),
             _serviceProvider.GetService<ICommandFactory>(),
             _serviceProvider.GetService<IHashService<byte[], string>>()
         );
@@ -203,7 +203,7 @@ public sealed class DioclesViewModelFactory : IDioclesViewModelFactory
             _serviceProvider.GetService<IToDoUiCache>(),
             _serviceProvider.GetService<InannaCommands>(),
             _serviceProvider.GetService<DioclesCommands>(),
-            _serviceProvider.GetService<ISafeExecuteWrapper>()
+            _serviceProvider.GetService<ViewModelServices>()
         );
     }
 

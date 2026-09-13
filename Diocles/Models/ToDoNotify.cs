@@ -3,12 +3,12 @@ using Avalonia.Collections;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Diocles.Services;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Models;
 using Gaia.Services;
 using Hestia.Contract.Models;
 using Hestia.Contract.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Helpers;
 using Inanna.Models;
 using LiveMarkdown.Avalonia;
@@ -96,7 +96,7 @@ public sealed partial class ToDoNotify
     public partial DescriptionType DescriptionType { get; set; }
 
     [ObservableProperty]
-    public partial PackIconMaterialDesignKind Icon { get; set; } = PackIconMaterialDesignKind.None;
+    public partial Symbol Icon { get; set; } = Symbol.HomeEmpty;
 
     [ObservableProperty]
     public partial Color Color { get; set; } = Colors.Transparent;

@@ -7,11 +7,8 @@ namespace Diocles.Ui;
 
 public sealed partial class ChangeParentToDoViewModel : ViewModelBase
 {
-    public ChangeParentToDoViewModel(
-        IDioclesViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper
-    )
-        : base(safeExecuteWrapper)
+    public ChangeParentToDoViewModel(IDioclesViewModelFactory factory, ViewModelServices services)
+        : base(services)
     {
         Tree = factory.CreateToDoTree();
     }

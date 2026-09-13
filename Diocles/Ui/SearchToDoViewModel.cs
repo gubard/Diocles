@@ -33,7 +33,7 @@ public sealed partial class SearchToDoViewModel
         IFileStorageUiService fileStorageUiService,
         IObjectStorage objectStorage,
         DioclesCommands dioclesCommands,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
         : base(
             dialogService,
@@ -43,7 +43,7 @@ public sealed partial class SearchToDoViewModel
             toDoUiService,
             toDoUiCache.Search,
             fileStorageUiService,
-            safeExecuteWrapper
+            services
         )
     {
         _header = factory.CreateToDosHeader(

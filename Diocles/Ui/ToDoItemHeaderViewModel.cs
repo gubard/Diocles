@@ -12,10 +12,10 @@ public sealed partial class ToDoItemHeaderViewModel : ViewModelBase
     public ToDoItemHeaderViewModel(
         ToDoNotify item,
         IInannaViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         DioclesCommands dioclesCommands
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         Commands = factory.CreateAdaptiveButtons(item.Commands);
         MultiCommands = factory.CreateAdaptiveButtons(item.MultiCommands);

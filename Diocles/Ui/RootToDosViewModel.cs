@@ -32,7 +32,7 @@ public sealed partial class RootToDosViewModel
         IObjectStorage objectStorage,
         IFileStorageUiService fileStorageUiService,
         DioclesCommands dioclesCommands,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
         : base(
             dialogService,
@@ -42,7 +42,7 @@ public sealed partial class RootToDosViewModel
             toDoUiService,
             toDoUiCache.Roots,
             fileStorageUiService,
-            safeExecuteWrapper
+            services
         )
     {
         _objectStorage = objectStorage;
@@ -105,24 +105,21 @@ public sealed partial class RootToDosViewModel
                 );
 
                 await DialogService.ShowMessageBoxAsync(
-                    new(
-                        StringFormater
-                            .Format(
-                                AppResourceService.GetResource<string>("Lang.CreatingNewItem"),
-                                AppResourceService.GetResource<string>("Lang.ToDo")
-                            )
-                            .DispatchToDialogHeader(),
+                    StringFormater
+                        .Format(
+                            AppResourceService.GetResource<string>("Lang.CreatingNewItem"),
+                            AppResourceService.GetResource<string>("Lang.ToDo")
+                        )
+                        .DispatchToDialogHeader(),
+                    parameters,
+                    ct,
+                    new DialogButton(
+                        AppResourceService.GetResource<string>("Lang.Create"),
+                        CreateCommand,
                         parameters,
-                        SafeExecuteWrapper,
-                        new DialogButton(
-                            AppResourceService.GetResource<string>("Lang.Create"),
-                            CreateCommand,
-                            parameters,
-                            DialogButtonType.Primary
-                        ),
-                        DialogService.CancelButton
+                        DialogButtonType.Primary
                     ),
-                    ct
+                    DialogService.CancelButton
                 );
             },
             ct

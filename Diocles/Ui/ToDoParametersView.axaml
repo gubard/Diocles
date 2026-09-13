@@ -5,11 +5,13 @@
              xmlns:ui="clr-namespace:Diocles.Ui"
              xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
              xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
-             xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:m="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
              xmlns:sc="clr-namespace:System.Collections;assembly=System.Runtime"
              xmlns:wm="clr-namespace:Weber.Models;assembly=Weber"
-             xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
+             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
+             xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Diocles.Ui.ToDoParametersView"
              x:DataType="ui:ToDoParametersViewModel">
@@ -89,7 +91,7 @@
                         <Button Grid.Column="1"
                                 Classes="align-right-top m-5"
                                 Command="{Binding SetCurrentDateToNameCommand}"
-                                Content="{ip:MaterialDesign CalendarToday}" />
+                                Content="{ip:SymbolIcon CalendarToday}" />
                     </Grid>
 
                     <StackPanel
@@ -117,7 +119,7 @@
                     </ToggleSwitch>
 
                     <TextBlock Classes="field" IsVisible="{Binding !IsShowEdit}" Text="{DynamicResource Lang.Type}" />
-                    <c:EnumSelectorControl SelectedEnum="{Binding Type}" />
+                    <ListBox SelectedItem="{Binding Type}" ItemsSource="{h:EnumValues {x:Type m:ToDoType}}" />
 
                     <StackPanel>
                         <StackPanel.IsVisible>
@@ -150,7 +152,7 @@
                                     <CalendarDatePicker
                                         SelectedDate="{Binding DueDate, Converter={x:Static s:DateOnlyToDateTimeConverter.Instance}}" />
                                     <Button Command="{Binding SetCurrentDateToDueDateCommand}"
-                                            Content="{ip:MaterialDesign CalendarToday}" />
+                                            Content="{ip:SymbolIcon CalendarToday}" />
                                 </StackPanel>
                             </StackPanel>
 
@@ -200,7 +202,7 @@
 
                         <TextBlock Classes="field" IsVisible="{Binding !IsShowEdit}"
                                    Text="{DynamicResource Lang.ChildrenCompletionType}" />
-                        <c:EnumSelectorControl SelectedEnum="{Binding ChildrenCompletionType}" />
+                        <ListBox SelectedItem="{Binding ChildrenCompletionType}" ItemsSource="{h:EnumValues {x:Type m:ChildrenCompletionType}}" />
                     </StackPanel>
 
                     <StackPanel
@@ -216,7 +218,7 @@
 
                         <TextBlock Classes="field" IsVisible="{Binding !IsShowEdit}"
                                    Text="{DynamicResource Lang.TypeOfPeriodicity}" />
-                        <c:EnumSelectorControl SelectedEnum="{Binding TypeOfPeriodicity}" />
+                        <ListBox SelectedItem="{Binding TypeOfPeriodicity}" ItemsSource="{h:EnumValues {x:Type m:TypeOfPeriodicity}}" />
 
                         <ToggleSwitch IsVisible="{Binding IsShowEdit}" IsChecked="{Binding IsEditAnnuallyDays}">
                             <ToggleSwitch.OffContent>
@@ -255,9 +257,10 @@
                             </ToggleSwitch.OnContent>
                         </ToggleSwitch>
 
-                        <c:EnumsSelectorControl
+                        <ListBox
                             IsVisible="{Binding TypeOfPeriodicity, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:TypeOfPeriodicity.Weekly}}"
-                            SelectedEnums="{Binding WeeklyDays}" />
+                            SelectedItems="{Binding WeeklyDays}" 
+                            ItemsSource="{h:EnumValues {x:Type sys:DayOfWeek}}"/>
                     </StackPanel>
 
                     <UniformGrid Columns="2"
@@ -354,7 +357,7 @@
 
                     <TextBlock Classes="field" IsVisible="{Binding !IsShowEdit}"
                                Text="{DynamicResource Lang.DescriptionType}" />
-                    <c:EnumSelectorControl SelectedEnum="{Binding DescriptionType}" />
+                    <ListBox SelectedItem="{Binding DescriptionType}" ItemsSource="{h:EnumValues {x:Type m:DescriptionType}}" />
 
                     <ToggleSwitch IsVisible="{Binding IsShowEdit}" IsChecked="{Binding IsEditDescription}">
                         <ToggleSwitch.OffContent>
@@ -412,7 +415,7 @@
                              ItemsSource="{x:Static ui:ToDoParametersViewModel.Icons}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <ip:PackIconMaterialDesign Kind="{Binding}" />
+                                <f:SymbolIcon Symbol="{Binding}" />
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
@@ -435,18 +438,18 @@
                                     <Image Classes="h-100"
                                            Source="{Binding Image}"
                                            IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Image}}" />
-                                    <ip:PackIconMaterialDesign Classes="s-100"
-                                                               Kind="PictureAsPdf"
+                                    <f:SymbolIcon Classes="s-100"
+                                                               Symbol="DocumentPdf"
                                                                IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Pdf}}" />
-                                    <ip:PackIconMaterialDesign Classes="s-100"
-                                                               Kind="FileCopy"
-                                                               IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Unknown}}" />
-                                    <ip:PackIconMaterialDesign Classes="s-100"
-                                                               Kind="Close"
-                                                               Foreground="{DynamicResource SystemErrorTextColor}"
-                                                               IsVisible="{Binding Status, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyStatus.Deleted}}" />
+                                    <f:SymbolIcon Classes="s-100"
+                                                  Symbol="Copy"
+                                                   IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Unknown}}" />
+                                    <f:SymbolIcon Classes="s-100"
+                                                  Symbol="Dismiss"
+                                                   Foreground="{DynamicResource SystemErrorTextColor}"
+                                                   IsVisible="{Binding Status, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyStatus.Deleted}}" />
                                     <Button Classes="align-right-top"
-                                            Content="{ip:MaterialDesign Delete}"
+                                            Content="{ip:SymbolIcon Delete}"
                                             Command="{Binding $parent[ui:ToDoParametersView].ViewModel.DeleteFileCommand}"
                                             CommandParameter="{Binding}"
                                             IsVisible="{Binding Status, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyStatus.Deleted}}" />

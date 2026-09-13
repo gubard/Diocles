@@ -22,7 +22,7 @@ public abstract class ToDosMainViewModelBase : ToDosViewModelBase, IRefresh
         IToDoUiService toDoUiService,
         IAvaloniaReadOnlyList<ToDoNotify> items,
         IFileStorageUiService fileStorageUiService,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
         : base(
             dialogService,
@@ -32,7 +32,7 @@ public abstract class ToDosMainViewModelBase : ToDosViewModelBase, IRefresh
             toDoUiService,
             items,
             fileStorageUiService,
-            safeExecuteWrapper
+            services
         ) { }
 }
 
@@ -55,9 +55,9 @@ public abstract partial class ToDosViewModelBase : ViewModelBase, IToDosViewMode
         IToDoUiService toDoUiService,
         IAvaloniaReadOnlyList<ToDoNotify> items,
         IFileStorageUiService fileStorageUiService,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         DialogService = dialogService;
         AppResourceService = appResourceService;

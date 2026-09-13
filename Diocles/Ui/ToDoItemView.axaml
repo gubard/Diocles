@@ -4,14 +4,16 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ui="clr-namespace:Diocles.Ui"
              xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
-             xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
              xmlns:m="clr-namespace:Diocles.Models"
-             xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:in="clr-namespace:Inanna.Models;assembly=Inanna"
              xmlns:hi="clr-namespace:Inanna.Helpers;assembly=Inanna"
              xmlns:wm="clr-namespace:Weber.Models;assembly=Weber"
              xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
              xmlns:md="clr-namespace:LiveMarkdown.Avalonia;assembly=LiveMarkdown.Avalonia"
+             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
+             xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+             xmlns:is="clr-namespace:Inanna.Services;assembly=Inanna"
+             xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Diocles.Ui.ToDoItemView"
              x:DataType="ui:ToDoItemViewModel">
@@ -20,7 +22,7 @@
             <c:PathControl Classes="align-center"
                            ItemsSource="{Binding Item.Parents}">
                 <c:PathControl.ItemTemplate>
-                    <s:SelectorDataTemplate>
+                    <is:SelectorDataTemplate>
                         <DataTemplate DataType="{x:Type m:ToDoNotify}">
                             <Button Classes="align-center"
                                     Content="{Binding Name}"
@@ -30,11 +32,11 @@
 
                         <DataTemplate DataType="{x:Type in:HomeMark}">
                             <Button Classes="align-center"
-                                    Content="{ip:MaterialDesign Home}"
+                                    Content="{ip:SymbolIcon Home}"
                                     Command="{Binding $parent[ui:ToDoItemView].ViewModel.InannaCommands.NavigateToCommand}"
                                     CommandParameter="{x:Type ui:RootToDosViewModel}" />
                         </DataTemplate>
-                    </s:SelectorDataTemplate>
+                    </is:SelectorDataTemplate>
                 </c:PathControl.ItemTemplate>
             </c:PathControl>
         </ScrollViewer>
@@ -64,12 +66,12 @@
                                     <Image Classes="h-100"
                                            Source="{Binding Image}"
                                            IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Image}}" />
-                                    <ip:PackIconMaterialDesign Classes="s-100"
-                                                               Kind="PictureAsPdf"
+                                    <f:SymbolIcon Classes="s-100"
+                                                               Symbol="DocumentPdf"
                                                                IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Pdf}}" />
-                                    <ip:PackIconMaterialDesign Classes="s-100"
-                                                               Kind="FileCopy"
-                                                               IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Unknown}}" />
+                                    <f:SymbolIcon Classes="s-100"
+                                                  Symbol="Copy"
+                                                   IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Unknown}}" />
                                 </Panel>
                             </Button>
                         </DataTemplate>

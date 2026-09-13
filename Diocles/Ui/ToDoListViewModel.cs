@@ -20,9 +20,9 @@ public sealed partial class ToDoListViewModel : ViewModelBase, IInit, ISave
         IToDoUiCache toDoUiCache,
         InannaCommands inannaCommands,
         DioclesCommands dioclesCommands,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _favorites = toDoUiCache.Favorites;
         _groupBy = ToDoGroupBy.Status;

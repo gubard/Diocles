@@ -2,15 +2,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:ui="clr-namespace:Diocles.Ui"
+             xmlns:m="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Diocles.Ui.ToDosHeaderView"
              x:DataType="ui:ToDosHeaderViewModel">
     <Grid ColumnDefinitions="Auto,*,Auto">
         <StackPanel Classes="horizontal">
-            <ToggleButton Content="{ip:MaterialDesign Checklist}" IsChecked="{Binding IsMulti}" />
-            <Button Content="{ip:MaterialDesign ArrowForward}"
+            <ToggleButton Content="{m:SymbolIcon Checkbox1}" IsChecked="{Binding IsMulti}" />
+            <Button Content="{m:SymbolIcon ArrowForward}"
                     Command="{Binding DioclesCommands.OpenCurrentToDoCommand}" />
         </StackPanel>
 

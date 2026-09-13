@@ -14,10 +14,10 @@ public sealed partial class ToDosHeaderViewModel : ViewModelBase
         IAvaloniaReadOnlyList<InannaCommand> commands,
         IAvaloniaReadOnlyList<InannaCommand> multiCommands,
         IInannaViewModelFactory factory,
-        ISafeExecuteWrapper safeExecuteWrapper,
+        ViewModelServices services,
         DioclesCommands dioclesCommands
     )
-        : base(safeExecuteWrapper)
+        : base(services)
     {
         _title = title;
         DioclesCommands = dioclesCommands;

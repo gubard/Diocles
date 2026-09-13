@@ -1,12 +1,14 @@
-﻿using Gaia.Helpers;
+﻿using FluentIcons.Common;
+using Gaia.Helpers;
 using Gaia.Models;
 using Gaia.Services;
 using Hestia.Contract.Models;
-using IconPacks.Avalonia.MaterialDesign;
 
 namespace Diocles.Models;
 
-public sealed class ToDoParametersSettings : ObjectStorageValue<ToDoParametersSettings>
+public sealed record ToDoParametersSettings
+    : ObjectStorageValue<ToDoParametersSettings>,
+        IStaticFactory<ToDoParametersSettings>
 {
     public bool IsBookmark { get; set; }
     public bool IsFavorite { get; set; }
@@ -23,10 +25,15 @@ public sealed class ToDoParametersSettings : ObjectStorageValue<ToDoParametersSe
     public string Link { get; set; } = string.Empty;
     public bool IsRequiredCompleteInDueDate { get; set; } = true;
     public DescriptionType DescriptionType { get; set; }
-    public PackIconMaterialDesignKind Icon { get; set; }
+    public Symbol Icon { get; set; }
     public string Color { get; set; } = "Transparent";
     public uint RemindDaysBefore { get; set; }
     public DayOfYear[] AnnuallyDays { get; set; } = [new() { Day = 1, Month = Month.January }];
     public int[] MonthlyDays { get; set; } = [1];
     public DayOfWeek[] WeeklyDays { get; set; } = [DayOfWeek.Monday];
+
+    public static ToDoParametersSettings Create()
+    {
+        return new();
+    }
 }

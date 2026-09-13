@@ -3,11 +3,11 @@ using Avalonia.Collections;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Diocles.Models;
+using FluentIcons.Common;
 using Gaia.Helpers;
 using Gaia.Services;
 using Hestia.Contract.Models;
 using Hestia.Contract.Services;
-using IconPacks.Avalonia.MaterialDesign;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
@@ -187,9 +187,7 @@ public sealed class ToDoMemoryCache
             {
                 _favorites.UpdateOrder(
                     source
-                        .Favorites.SelectAsSpan(x =>
-                            UpdateFullToDo(x, fullUpdatedIds, shortUpdatedIds)
-                        )
+                        .Favorites.Select(x => UpdateFullToDo(x, fullUpdatedIds, shortUpdatedIds))
                         .OrderBy(x => x.Name)
                         .ThenBy(x => x.OrderIndex)
                         .ThenBy(x => x.DueDate)
@@ -497,12 +495,9 @@ public sealed class ToDoMemoryCache
                 {
                     foreach (var item in items)
                     {
-                        item.Icon = Enum.TryParse<PackIconMaterialDesignKind>(
-                            edit.Icon,
-                            out var icon
-                        )
+                        item.Icon = Enum.TryParse<Symbol>(edit.Icon, out var icon)
                             ? icon
-                            : PackIconMaterialDesignKind.None;
+                            : Symbol.HomeEmpty;
                     }
                 }
 
@@ -690,10 +685,7 @@ public sealed class ToDoMemoryCache
         item.Color = Color.TryParse(toDo.Color, out var color) ? color : Colors.Transparent;
         item.RemindDaysBefore = toDo.RemindDaysBefore;
         item.Reference = toDo.ReferenceId.HasValue ? GetItem(toDo.ReferenceId.Value) : null;
-
-        item.Icon = Enum.TryParse<PackIconMaterialDesignKind>(toDo.Icon, out var icon)
-            ? icon
-            : PackIconMaterialDesignKind.None;
+        item.Icon = Enum.TryParse<Symbol>(toDo.Icon, out var icon) ? icon : Symbol.HomeEmpty;
 
         if (item.Parent?.Id != toDo.ParentId)
         {

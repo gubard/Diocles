@@ -38,7 +38,7 @@ public sealed partial class ToDoItemViewModel
         IWeberViewModelFactory weberFactory,
         InannaCommands inannaCommands,
         DioclesCommands dioclesCommands,
-        ISafeExecuteWrapper safeExecuteWrapper
+        ViewModelServices services
     )
         : base(
             dialogService,
@@ -48,7 +48,7 @@ public sealed partial class ToDoItemViewModel
             toDoUiService,
             item.Children,
             fileStorageUiService,
-            safeExecuteWrapper
+            services
         )
     {
         Item = item;
@@ -118,20 +118,17 @@ public sealed partial class ToDoItemViewModel
         await WrapCommandAsync(
             () =>
                 DialogService.ShowMessageBoxAsync(
-                    new(
-                        Dispatcher.UIThread.Invoke(() =>
-                            StringFormater
-                                .Format(
-                                    AppResourceService.GetResource<string>("Lang.ImageItem"),
-                                    Item.Name
-                                )
-                                .DispatchToDialogHeader()
-                        ),
-                        _weberFactory.CreateFiles(Files, item),
-                        SafeExecuteWrapper,
-                        DialogService.OkButton
+                    Dispatcher.UIThread.Invoke(() =>
+                        StringFormater
+                            .Format(
+                                AppResourceService.GetResource<string>("Lang.ImageItem"),
+                                Item.Name
+                            )
+                            .DispatchToDialogHeader()
                     ),
-                    ct
+                    _weberFactory.CreateFiles(Files, item),
+                    ct,
+                    DialogService.OkButton
                 ),
             ct
         );
@@ -165,15 +162,13 @@ public sealed partial class ToDoItemViewModel
                     DialogButtonType.Primary
                 );
 
-                var dialog = new DialogViewModel(
+                await DialogService.ShowMessageBoxAsync(
                     header,
                     credential,
-                    SafeExecuteWrapper,
+                    ct,
                     button,
                     DialogService.CancelButton
                 );
-
-                await DialogService.ShowMessageBoxAsync(dialog, ct);
             },
             ct
         );

@@ -3,7 +3,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:ui="clr-namespace:Diocles.Ui"
-             xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
+             xmlns:m="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
+             xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Diocles.Ui.SearchToDoView"
              x:DataType="ui:SearchToDoViewModel">
@@ -13,7 +14,7 @@
             <TextBox x:Name="SearchTextTextBox" Text="{Binding SearchText}" />
             
             <TextBlock Classes="field" Text="{DynamicResource Lang.Type}" />
-            <c:EnumsSelectorControl  SelectedEnums="{Binding Types}"/>
+            <ListBox SelectedItems="{Binding Types}" ItemsSource="{h:EnumValues {x:Type m:ToDoType}}"/>
         </StackPanel>
 
         <ContentControl Grid.Row="1" Content="{Binding List}" />
