@@ -1,4 +1,4 @@
-﻿using Gaia.Services;
+﻿using Gaia.Models;
 using Hestia.Contract.Models;
 using Hestia.Contract.Services;
 using Inanna.Services;
@@ -28,7 +28,7 @@ public sealed class ToDoUiService(
     >(toDoHttpService, toDoDbService, uiCache, navigator, serviceName, statusBarService, factory),
         IToDoUiService
 {
-    protected override async ValueTask<IValidationErrors> RefreshServiceCore(CancellationToken ct)
+    protected override async ValueTask<Result> RefreshServiceCore(CancellationToken ct)
     {
         var request = new HestiaGetRequest
         {
@@ -37,9 +37,15 @@ public sealed class ToDoUiService(
             IsFavorites = true,
         };
 
-        var response = await DbService.GetAsync(request, ct);
+        var result = await DbService.GetAsync(request, ct);
+
+        if (!result.TryGet(out var response, out var error))
+        {
+            return error;
+        }
+
         await UiCache.UpdateAsync(response, ct);
 
-        return response;
+        return Result.Ok;
     }
 }

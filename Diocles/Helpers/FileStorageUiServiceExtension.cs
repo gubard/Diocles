@@ -1,5 +1,5 @@
 ﻿using System.Runtime.CompilerServices;
-using Neotoma.Contract.Models;
+using Gaia.Models;
 using Weber.Models;
 using Weber.Services;
 
@@ -7,7 +7,7 @@ namespace Diocles.Helpers;
 
 public static class FileStorageUiServiceExtension
 {
-    public static ConfiguredValueTaskAwaitable<NeotomaGetResponse> RefreshFileStorageAsync(
+    public static ConfiguredValueTaskAwaitable<Result> RefreshFileStorageAsync(
         this IFileStorageUiService service,
         string filesDir,
         IEnumerable<FileObjectNotify> files,
@@ -17,18 +17,18 @@ public static class FileStorageUiServiceExtension
         return service.RefreshFileStorageCore(filesDir, files, ct).ConfigureAwait(false);
     }
 
-    private static async ValueTask<NeotomaGetResponse> RefreshFileStorageCore(
+    private static async ValueTask<Result> RefreshFileStorageCore(
         this IFileStorageUiService service,
         string filesDir,
         IEnumerable<FileObjectNotify> files,
         CancellationToken ct
     )
     {
-        var response = await service.GetAsync(new() { GetInfo = [filesDir] }, ct);
+        var result = await service.GetAsync(new() { GetInfo = [filesDir] }, ct);
 
-        if (response.ValidationErrors.Count != 0)
+        if (!result.TryGet(out _, out var error))
         {
-            return response;
+            return error;
         }
 
         var ids = files
@@ -38,11 +38,11 @@ public static class FileStorageUiServiceExtension
 
         if (ids.Length == 0)
         {
-            return response;
+            return Result.Ok;
         }
 
-        response = await service.GetAsync(new() { GetData = ids }, ct);
+        result = await service.GetAsync(new() { GetData = ids }, ct);
 
-        return response;
+        return result.ToResult();
     }
 }

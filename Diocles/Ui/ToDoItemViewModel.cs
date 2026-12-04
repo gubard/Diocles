@@ -7,12 +7,12 @@ using Diocles.Helpers;
 using Diocles.Models;
 using Diocles.Services;
 using Gaia.Helpers;
+using Gaia.Models;
 using Gaia.Services;
 using Hestia.Contract.Models;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
-using Inanna.Ui;
 using Weber.Models;
 using Weber.Services;
 
@@ -87,10 +87,8 @@ public sealed partial class ToDoItemViewModel
                     [
                         ToDoUiService
                             .GetAsync(new() { ChildrenIds = [Item.Id], ParentIds = [Item.Id] }, ct)
-                            .ToValidationErrors(),
-                        FileStorageUiService
-                            .RefreshFileStorageAsync(dir, Files, ct)
-                            .ToValidationErrors(),
+                            .ToResultAsync(),
+                        FileStorageUiService.RefreshFileStorageAsync(dir, Files, ct),
                     ],
                     ct
                 );
@@ -222,7 +220,7 @@ public sealed partial class ToDoItemViewModel
         await RefreshAsync(ct);
     }
 
-    private async ValueTask<IValidationErrors> CreateCore(
+    private async ValueTask<Result> CreateCore(
         ToDoParametersViewModel parameters,
         CancellationToken ct
     )
@@ -231,7 +229,7 @@ public sealed partial class ToDoItemViewModel
 
         if (parameters.HasErrors)
         {
-            return new DefaultValidationErrors();
+            return Result.Ok;
         }
 
         var id = Guid.NewGuid();
@@ -244,8 +242,8 @@ public sealed partial class ToDoItemViewModel
 
         var errors = await TaskHelper.WhenAllAsync(
             [
-                ToDoUiService.PostAsync(Guid.NewGuid(), request, ct).ToValidationErrors(),
-                FileStorageUiService.PostAsync(Guid.NewGuid(), files, ct).ToValidationErrors(),
+                ToDoUiService.PostAsync(Guid.NewGuid(), request, ct).ToResultAsync(),
+                FileStorageUiService.PostAsync(Guid.NewGuid(), files, ct).ToResultAsync(),
             ],
             ct
         );

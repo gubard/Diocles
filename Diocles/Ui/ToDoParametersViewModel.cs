@@ -494,10 +494,10 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
                         [
                             _toDoUiService
                                 .PostAsync(Guid.NewGuid(), new() { Edits = [edit] }, ct)
-                                .ToValidationErrors(),
+                                .ToResultAsync(),
                             _fileStorageUiService
                                 .PostAsync(Guid.NewGuid(), files, ct)
-                                .ToValidationErrors(),
+                                .ToResultAsync(),
                         ],
                         ct
                     );
@@ -507,7 +507,7 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
 
                 return await _fileStorageUiService
                     .PostAsync(Guid.NewGuid(), files, ct)
-                    .ToValidationErrors();
+                    .ToResultAsync();
             },
             ct
         );

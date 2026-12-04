@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using Diocles.Models;
 using Diocles.Services;
 using Gaia.Helpers;
+using Gaia.Models;
 using Gaia.Services;
 using Hestia.Contract.Models;
 using Inanna.Models;
@@ -129,7 +130,7 @@ public sealed partial class SearchToDoViewModel
         }
     }
 
-    private async ValueTask<HestiaGetResponse> SearchCore(CancellationToken ct)
+    private async ValueTask<Result> SearchCore(CancellationToken ct)
     {
         var response = await _toDoUiService.GetAsync(
             new()
@@ -139,6 +140,6 @@ public sealed partial class SearchToDoViewModel
             ct
         );
 
-        return response;
+        return response.ToResult();
     }
 }

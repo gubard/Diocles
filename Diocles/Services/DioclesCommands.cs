@@ -11,7 +11,6 @@ using Hestia.Contract.Models;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
-using Inanna.Ui;
 using Neotoma.Contract.Models;
 using Weber.Services;
 using IServiceProvider = Gaia.Services.IServiceProvider;
@@ -41,7 +40,6 @@ public sealed class DioclesCommands : Commands
             {
                 var dialogService = ServiceProvider.GetService<IDialogService>();
                 var stringFormater = ServiceProvider.GetService<IStringFormater>();
-                var safeExecuteWrapper = ServiceProvider.GetService<ISafeExecuteWrapper>();
                 var commandFactory = ServiceProvider.GetService<ICommandFactory>();
                 var navigator = ServiceProvider.GetService<INavigator>();
                 var factory = ServiceProvider.GetService<IDioclesViewModelFactory>();
@@ -86,10 +84,10 @@ public sealed class DioclesCommands : Commands
                         [
                             toDoUiService
                                 .PostAsync(Guid.NewGuid(), new() { DeleteIds = [item.Id] }, c)
-                                .ToValidationErrors(),
+                                .ToResultAsync(),
                             fileStorageUiService
                                 .PostAsync(Guid.NewGuid(), fileStorageRequest, c)
-                                .ToValidationErrors(),
+                                .ToResultAsync(),
                         ],
                         c
                     );
@@ -121,7 +119,6 @@ public sealed class DioclesCommands : Commands
                 var objectStorage = ServiceProvider.GetService<IObjectStorage>();
                 var factory = ServiceProvider.GetService<IDioclesViewModelFactory>();
                 var dialogService = ServiceProvider.GetService<IDialogService>();
-                var safeExecuteWrapper = ServiceProvider.GetService<ISafeExecuteWrapper>();
                 var commandFactory = ServiceProvider.GetService<ICommandFactory>();
                 var toDoUiService = ServiceProvider.GetService<IToDoUiService>();
                 var fileStorageUiService = ServiceProvider.GetService<IFileStorageUiService>();
@@ -166,10 +163,10 @@ public sealed class DioclesCommands : Commands
                         [
                             toDoUiService
                                 .PostAsync(Guid.NewGuid(), new() { Edits = [edit] }, c)
-                                .ToValidationErrors(),
+                                .ToResultAsync(),
                             fileStorageUiService
                                 .PostAsync(Guid.NewGuid(), files, ct)
-                                .ToValidationErrors(),
+                                .ToResultAsync(),
                         ],
                         c
                     );
@@ -199,7 +196,6 @@ public sealed class DioclesCommands : Commands
             {
                 var dialogService = ServiceProvider.GetService<IDialogService>();
                 var stringFormater = ServiceProvider.GetService<IStringFormater>();
-                var safeExecuteWrapper = ServiceProvider.GetService<ISafeExecuteWrapper>();
                 var commandFactory = ServiceProvider.GetService<ICommandFactory>();
                 var toDoUiService = ServiceProvider.GetService<IToDoUiService>();
                 var fileStorageUiService = ServiceProvider.GetService<IFileStorageUiService>();
@@ -219,12 +215,10 @@ public sealed class DioclesCommands : Commands
 
                     var errors = await TaskHelper.WhenAllAsync(
                         [
-                            toDoUiService
-                                .PostAsync(Guid.NewGuid(), toDoRequest, c)
-                                .ToValidationErrors(),
+                            toDoUiService.PostAsync(Guid.NewGuid(), toDoRequest, c).ToResultAsync(),
                             fileStorageUiService
                                 .PostAsync(Guid.NewGuid(), fileStorageRequest, c)
-                                .ToValidationErrors(),
+                                .ToResultAsync(),
                         ],
                         c
                     );
@@ -260,13 +254,13 @@ public sealed class DioclesCommands : Commands
             }
         );
 
-        _switchToDoCommand = CreateLazyCommand<ToDoNotify, HestiaPostResponse>(
+        _switchToDoCommand = CreateLazyCommand<ToDoNotify>(
             (item, ct) =>
             {
                 var toDoUiService = ServiceProvider.GetService<IToDoUiService>();
                 var request = new HestiaPostRequest { SwitchCompleteIds = [item.Id] };
 
-                return toDoUiService.PostAsync(Guid.NewGuid(), request, ct);
+                return toDoUiService.PostAsync(Guid.NewGuid(), request, ct).ToResultAsync();
             },
             true,
             false
@@ -290,7 +284,7 @@ public sealed class DioclesCommands : Commands
                 await navigator.NavigateToAsync(itemView, ct);
             }
 
-            return response;
+            return response.ToResult();
         });
 
         _openParentCommand = CreateLazyCommand<ToDoNotify>(
@@ -305,7 +299,7 @@ public sealed class DioclesCommands : Commands
             }
         );
 
-        _switchFavoriteCommand = CreateLazyCommand<ToDoNotify, HestiaPostResponse>(
+        _switchFavoriteCommand = CreateLazyCommand<ToDoNotify>(
             (item, ct) =>
             {
                 var toDoUiService = ServiceProvider.GetService<IToDoUiService>();
@@ -319,11 +313,11 @@ public sealed class DioclesCommands : Commands
 
                 var request = new HestiaPostRequest { Edits = [edit] };
 
-                return toDoUiService.PostAsync(Guid.NewGuid(), request, ct);
+                return toDoUiService.PostAsync(Guid.NewGuid(), request, ct).ToResultAsync();
             }
         );
 
-        _changeOrderCommand = CreateLazyCommand<ToDoNotify, IValidationErrors>(
+        _changeOrderCommand = CreateLazyCommand<ToDoNotify>(
             async (item, ct) =>
             {
                 var toDoUiCache = ServiceProvider.GetService<IToDoUiCache>();
@@ -339,7 +333,7 @@ public sealed class DioclesCommands : Commands
 
                 if (changeOrder is null)
                 {
-                    return new DefaultValidationErrors();
+                    return Result.Ok;
                 }
 
                 var change = new ChangeOrder
@@ -351,7 +345,7 @@ public sealed class DioclesCommands : Commands
 
                 var request = new HestiaPostRequest { ChangeOrders = [change] };
 
-                return await toDoUiService.PostAsync(Guid.NewGuid(), request, ct);
+                return await toDoUiService.PostAsync(Guid.NewGuid(), request, ct).ToResultAsync();
             }
         );
 
@@ -363,7 +357,6 @@ public sealed class DioclesCommands : Commands
                 var toDoUiService = ServiceProvider.GetService<IToDoUiService>();
                 var dialogService = ServiceProvider.GetService<IDialogService>();
                 var stringFormater = ServiceProvider.GetService<IStringFormater>();
-                var safeExecuteWrapper = ServiceProvider.GetService<ISafeExecuteWrapper>();
                 var commandFactory = ServiceProvider.GetService<ICommandFactory>();
                 var viewModel = factory.CreateChangeParentToDo();
 
@@ -394,7 +387,9 @@ public sealed class DioclesCommands : Commands
 
                     var request = new HestiaPostRequest { Edits = [edit] };
 
-                    return await toDoUiService.PostAsync(Guid.NewGuid(), request, c);
+                    return await toDoUiService
+                        .PostAsync(Guid.NewGuid(), request, c)
+                        .ToResultAsync();
                 });
 
                 var button = new DialogButton(
@@ -420,7 +415,6 @@ public sealed class DioclesCommands : Commands
                 var factory = ServiceProvider.GetService<IDioclesViewModelFactory>();
                 var toDoUiCache = ServiceProvider.GetService<IToDoUiCache>();
                 var dialogService = ServiceProvider.GetService<IDialogService>();
-                var safeExecuteWrapper = ServiceProvider.GetService<ISafeExecuteWrapper>();
                 var commandFactory = ServiceProvider.GetService<ICommandFactory>();
                 var toDoUiService = ServiceProvider.GetService<IToDoUiService>();
                 var selected = items.Where(x => x.IsSelected).ToArray();
@@ -454,7 +448,9 @@ public sealed class DioclesCommands : Commands
 
                     var request = new HestiaPostRequest { Edits = [edit] };
 
-                    return await toDoUiService.PostAsync(Guid.NewGuid(), request, c);
+                    return await toDoUiService
+                        .PostAsync(Guid.NewGuid(), request, c)
+                        .ToResultAsync();
                 });
 
                 var button = new DialogButton(
@@ -481,7 +477,6 @@ public sealed class DioclesCommands : Commands
                 var toDoUiCache = ServiceProvider.GetService<IToDoUiCache>();
                 var stringFormater = ServiceProvider.GetService<IStringFormater>();
                 var dialogService = ServiceProvider.GetService<IDialogService>();
-                var safeExecuteWrapper = ServiceProvider.GetService<ISafeExecuteWrapper>();
                 var commandFactory = ServiceProvider.GetService<ICommandFactory>();
                 var toDoUiService = ServiceProvider.GetService<IToDoUiService>();
                 var viewModel = factory.CreateChangeParentToDo();
@@ -498,7 +493,9 @@ public sealed class DioclesCommands : Commands
                     var clone = new CloneToDoItem { ParentId = parentId, CloneIds = [item.Id] };
                     var request = new HestiaPostRequest { Clones = [clone] };
 
-                    return await toDoUiService.PostAsync(Guid.NewGuid(), request, c);
+                    return await toDoUiService
+                        .PostAsync(Guid.NewGuid(), request, c)
+                        .ToResultAsync();
                 });
 
                 var button = new DialogButton(
@@ -524,7 +521,6 @@ public sealed class DioclesCommands : Commands
                 var factory = ServiceProvider.GetService<IDioclesViewModelFactory>();
                 var toDoUiCache = ServiceProvider.GetService<IToDoUiCache>();
                 var dialogService = ServiceProvider.GetService<IDialogService>();
-                var safeExecuteWrapper = ServiceProvider.GetService<ISafeExecuteWrapper>();
                 var commandFactory = ServiceProvider.GetService<ICommandFactory>();
                 var toDoUiService = ServiceProvider.GetService<IToDoUiService>();
                 var selected = items.Where(x => x.IsSelected).ToArray();
@@ -548,7 +544,9 @@ public sealed class DioclesCommands : Commands
 
                     var request = new HestiaPostRequest { Clones = [clone] };
 
-                    return await toDoUiService.PostAsync(Guid.NewGuid(), request, c);
+                    return await toDoUiService
+                        .PostAsync(Guid.NewGuid(), request, c)
+                        .ToResultAsync();
                 });
 
                 var button = new DialogButton(
@@ -575,7 +573,6 @@ public sealed class DioclesCommands : Commands
                 var toDoUiCache = ServiceProvider.GetService<IToDoUiCache>();
                 var dialogService = ServiceProvider.GetService<IDialogService>();
                 var stringFormater = ServiceProvider.GetService<IStringFormater>();
-                var safeExecuteWrapper = ServiceProvider.GetService<ISafeExecuteWrapper>();
 
                 Dispatcher.UIThread.Post(() =>
                 {

@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Diocles.Models;
 using Diocles.Services;
+using Gaia.Helpers;
 using Inanna.Models;
 using Inanna.Services;
 
@@ -26,7 +27,7 @@ public sealed partial class ToDoTreeViewModel : ViewModelBase, IInit
     public ConfiguredValueTaskAwaitable InitAsync(CancellationToken ct)
     {
         return WrapCommandAsync(
-            () => _toDoUiService.GetAsync(new() { IsGetSelectors = true }, ct),
+            () => _toDoUiService.GetAsync(new() { IsGetSelectors = true }, ct).ToResultAsync(),
             ct
         );
     }

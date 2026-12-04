@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using Diocles.Models;
 using Diocles.Services;
 using Gaia.Helpers;
+using Gaia.Models;
 using Gaia.Services;
 using Hestia.Contract.Models;
 using Inanna.Helpers;
@@ -76,7 +77,7 @@ public sealed partial class RootToDosViewModel
                 var response = await ToDoUiService.GetAsync(request, ct);
                 Dispatcher.UIThread.Post(RefreshUi);
 
-                return response;
+                return response.ToResult();
             },
             ct
         );
@@ -173,7 +174,7 @@ public sealed partial class RootToDosViewModel
         await RefreshAsync(ct);
     }
 
-    private async ValueTask<DefaultValidationErrors> CreateCore(
+    private async ValueTask<Result> CreateCore(
         ToDoParametersViewModel parameters,
         CancellationToken ct
     )
@@ -182,7 +183,7 @@ public sealed partial class RootToDosViewModel
 
         if (parameters.HasErrors)
         {
-            return new();
+            return Result.Ok;
         }
 
         var id = Guid.NewGuid();
@@ -195,8 +196,8 @@ public sealed partial class RootToDosViewModel
 
         var errors = await TaskHelper.WhenAllAsync(
             [
-                ToDoUiService.PostAsync(Guid.NewGuid(), request, ct).ToValidationErrors(),
-                FileStorageUiService.PostAsync(Guid.NewGuid(), files, ct).ToValidationErrors(),
+                ToDoUiService.PostAsync(Guid.NewGuid(), request, ct).ToResultAsync(),
+                FileStorageUiService.PostAsync(Guid.NewGuid(), files, ct).ToResultAsync(),
             ],
             ct
         );
