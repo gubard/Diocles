@@ -119,7 +119,7 @@
                     </ToggleSwitch>
 
                     <TextBlock Classes="field" IsVisible="{Binding !IsShowEdit}" Text="{DynamicResource Lang.Type}" />
-                    <ListBox SelectedItem="{Binding Type}" ItemsSource="{h:EnumValues {x:Type m:ToDoType}}" />
+                    <ListBox Classes="enum horizontal-wrap" SelectedItem="{Binding Type}" ItemsSource="{h:EnumValues {x:Type m:ToDoType}}" />
 
                     <StackPanel>
                         <StackPanel.IsVisible>
@@ -202,7 +202,7 @@
 
                         <TextBlock Classes="field" IsVisible="{Binding !IsShowEdit}"
                                    Text="{DynamicResource Lang.ChildrenCompletionType}" />
-                        <ListBox SelectedItem="{Binding ChildrenCompletionType}" ItemsSource="{h:EnumValues {x:Type m:ChildrenCompletionType}}" />
+                        <ListBox Classes="enum horizontal-wrap" SelectedItem="{Binding ChildrenCompletionType}" ItemsSource="{h:EnumValues {x:Type m:ChildrenCompletionType}}" />
                     </StackPanel>
 
                     <StackPanel
@@ -218,7 +218,7 @@
 
                         <TextBlock Classes="field" IsVisible="{Binding !IsShowEdit}"
                                    Text="{DynamicResource Lang.TypeOfPeriodicity}" />
-                        <ListBox SelectedItem="{Binding TypeOfPeriodicity}" ItemsSource="{h:EnumValues {x:Type m:TypeOfPeriodicity}}" />
+                        <ListBox Classes="enum horizontal-wrap" SelectedItem="{Binding TypeOfPeriodicity}" ItemsSource="{h:EnumValues {x:Type m:TypeOfPeriodicity}}" />
 
                         <ToggleSwitch IsVisible="{Binding IsShowEdit}" IsChecked="{Binding IsEditAnnuallyDays}">
                             <ToggleSwitch.OffContent>
@@ -257,10 +257,10 @@
                             </ToggleSwitch.OnContent>
                         </ToggleSwitch>
 
-                        <ListBox
-                            IsVisible="{Binding TypeOfPeriodicity, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:TypeOfPeriodicity.Weekly}}"
-                            SelectedItems="{Binding WeeklyDays}" 
-                            ItemsSource="{h:EnumValues {x:Type sys:DayOfWeek}}"/>
+                        <ListBox Classes="enum horizontal-wrap"
+                                 IsVisible="{Binding TypeOfPeriodicity, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:TypeOfPeriodicity.Weekly}}"
+                                 SelectedItems="{Binding WeeklyDays}" 
+                                 ItemsSource="{h:EnumValues {x:Type sys:DayOfWeek}}"/>
                     </StackPanel>
 
                     <UniformGrid Columns="2"
@@ -357,7 +357,7 @@
 
                     <TextBlock Classes="field" IsVisible="{Binding !IsShowEdit}"
                                Text="{DynamicResource Lang.DescriptionType}" />
-                    <ListBox SelectedItem="{Binding DescriptionType}" ItemsSource="{h:EnumValues {x:Type m:DescriptionType}}" />
+                    <ListBox Classes="enum horizontal-wrap" SelectedItem="{Binding DescriptionType}" ItemsSource="{h:EnumValues {x:Type m:DescriptionType}}" />
 
                     <ToggleSwitch IsVisible="{Binding IsShowEdit}" IsChecked="{Binding IsEditDescription}">
                         <ToggleSwitch.OffContent>

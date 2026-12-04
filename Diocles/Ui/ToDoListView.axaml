@@ -24,12 +24,12 @@
 
             <StackPanel>
                 <TextBlock Classes="field" Text="{DynamicResource Lang.GroupBy}" />
-                <ListBox SelectedItem="{Binding GroupBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}" />
+                <ListBox Classes="enum horizontal-wrap" SelectedItem="{Binding GroupBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}" />
             </StackPanel>
 
             <StackPanel>
                 <TextBlock Classes="field" Text="{DynamicResource Lang.OrderBy}" />
-                <ListBox SelectedItem="{Binding OrderBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}" />
+                <ListBox Classes="enum horizontal-wrap" SelectedItem="{Binding OrderBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}" />
             </StackPanel>
         </StackPanel>
 
