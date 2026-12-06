@@ -93,9 +93,9 @@
                                     <Button Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.SwitchFavoriteCommand}"
                                             CommandParameter="{Binding}">
                                         <StackPanel>
-                                            <f:SymbolIcon IsVisible="{Binding IsFavorite}" Symbol="ThumbLike" />
+                                            <f:SymbolIcon IsVisible="{Binding IsFavorite}" Symbol="Star" IconVariant="Filled" />
                                             <f:SymbolIcon IsVisible="{Binding !IsFavorite}"
-                                                          Symbol="ThumbLikeDislike" />
+                                                          Symbol="Star" />
                                         </StackPanel>
                                     </Button>
 
