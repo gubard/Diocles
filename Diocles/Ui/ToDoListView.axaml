@@ -13,23 +13,29 @@
     <Grid RowDefinitions="Auto,*">
         <StackPanel Classes="horizontal">
             <StackPanel.Styles>
-                <Style Selector=":is(TopLevel):extra-small ListBox">
-                    <Setter Property="Template">
-                        <ControlTemplate>
-                            <ComboBox x:Name="PART_SelectingItemsControl" MinWidth="{TemplateBinding MinWidth}" />
-                        </ControlTemplate>
-                    </Setter>
+                <Style Selector=":is(TopLevel):extra-small ListBox.adaptive">
+                    <Setter Property="IsVisible" Value="False"/>
+                </Style>
+
+                <Style Selector="ComboBox.adaptive">
+                    <Setter Property="IsVisible" Value="False"/>
+                </Style>
+
+                <Style Selector=":is(TopLevel):extra-small ComboBox.adaptive">
+                    <Setter Property="IsVisible" Value="True"/>
                 </Style>
             </StackPanel.Styles>
 
             <StackPanel>
                 <TextBlock Classes="field" Text="{DynamicResource Lang.GroupBy}" />
-                <ListBox Classes="enum horizontal-wrap" SelectedItem="{Binding GroupBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}" />
+                <ListBox Classes="enum horizontal-wrap adaptive" SelectedItem="{Binding GroupBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}" />
+                <ComboBox Classes="enum adaptive" SelectedItem="{Binding GroupBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}" />
             </StackPanel>
 
             <StackPanel>
                 <TextBlock Classes="field" Text="{DynamicResource Lang.OrderBy}" />
-                <ListBox Classes="enum horizontal-wrap" SelectedItem="{Binding OrderBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}" />
+                <ListBox Classes="enum horizontal-wrap adaptive" SelectedItem="{Binding OrderBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}" />
+                <ComboBox Classes="enum adaptive" SelectedItem="{Binding OrderBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}" />
             </StackPanel>
         </StackPanel>
 
