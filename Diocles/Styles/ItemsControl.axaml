@@ -1,163 +1,209 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:m="clr-namespace:Diocles.Models"
-        xmlns:h="clr-namespace:Diocles.Helpers"
-        xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
-        xmlns:ih="clr-namespace:Inanna.Helpers;assembly=Inanna"
-        xmlns:ui="clr-namespace:Diocles.Ui"
-        xmlns:s="clr-namespace:Diocles.Services"
-        xmlns:i="clr-namespace:Inanna.Converters;assembly=Inanna"
-        xmlns:af="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
-        xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent">
-    <Style Selector="ItemsControl.todo-view">
-        <Setter Property="ItemTemplate">
-            <DataTemplate DataType="m:ToDoNotify">
-                <Button Classes="align-stretch"
-                        CommandParameter="{Binding}"
-                        Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.OpenToDosCommand}"
-                        Background="{Binding Color, Converter={x:Static i:ColorToBrushConverter.Instance}, ConverterParameter={x:Static ih:Numbers.Byte_51}}"
-                        IsEnabled="{Binding !IsDrag}"
-                        ToolTip.Tip="{Binding Converter={x:Static s:DescriptionToolTipConverter.Instance}, ConverterParameter={x:Static h:DiocleHelper.DesktopDescriptionStringParameters}}">
-                    <Panel>
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Grid RowDefinitions="Auto,*,Auto">
-                                <TextBlock Classes="small"
-                                           Text="{Binding Type, Converter={x:Static i:EnumLocalizationConverter.Instance}}" />
+﻿<Styles
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:m="clr-namespace:Diocles.Models"
+  xmlns:h="clr-namespace:Diocles.Helpers"
+  xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
+  xmlns:ih="clr-namespace:Inanna.Helpers;assembly=Inanna"
+  xmlns:ui="clr-namespace:Diocles.Ui"
+  xmlns:s="clr-namespace:Diocles.Services"
+  xmlns:i="clr-namespace:Inanna.Converters;assembly=Inanna"
+  xmlns:af="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+  xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
+>
+  <Style Selector="ItemsControl.todo-view">
+    <Setter Property="ItemTemplate">
+      <DataTemplate DataType="m:ToDoNotify">
+        <Button
+          Classes="align-stretch"
+          CommandParameter="{Binding}"
+          Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.OpenToDosCommand}"
+          Background="{Binding Color, Converter={x:Static i:ColorToBrushConverter.Instance}, ConverterParameter={x:Static ih:Numbers.Byte_51}}"
+          IsEnabled="{Binding !IsDrag}"
+          ToolTip.Tip="{Binding Converter={x:Static s:DescriptionToolTipConverter.Instance}, ConverterParameter={x:Static h:DiocleHelper.DesktopDescriptionStringParameters}}"
+        >
+          <Panel>
+            <Grid ColumnDefinitions="*,Auto">
+              <Grid RowDefinitions="Auto,*,Auto">
+                <TextBlock
+                  Classes="small"
+                  Text="{Binding Type, Converter={x:Static i:EnumLocalizationConverter.Instance}}"
+                />
 
-                                <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*">
-                                    <Panel
-                                        IsVisible="{Binding $parent[ui:ToDoListView].ViewModel.Items.Count, Converter={x:Static i:IsNotValueConverter.Instance}, ConverterParameter={x:Static ih:Numbers.Int32_1}}">
-                                        <Button Classes="align-stretch mini"
-                                                IsVisible="{OnPlatform Default=False, Android=True, iOS=True, Browser=True}"
-                                                Content="{af:SymbolIcon ReOrder}"
-                                                CommandParameter="{Binding}"
-                                                Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ChangeOrderCommand}" />
-                                        <f:SymbolIcon Symbol="ReOrder"
-                                                      Classes="s-20 align-center"
-                                                      ih:InputElementAssist.IsDragHandle="True"
-                                                      IsVisible="{OnPlatform  Default=True, Android=False, iOS=False}" />
-                                    </Panel>
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*">
+                  <Panel IsVisible="{Binding $parent[ui:ToDoListView].ViewModel.Items.Count, Converter={x:Static i:IsNotValueConverter.Instance}, ConverterParameter={x:Static ih:Numbers.Int32_1}}">
+                    <Button
+                      Classes="align-stretch mini"
+                      IsVisible="{OnPlatform Default=False, Android=True, iOS=True, Browser=True}"
+                      Content="{af:SymbolIcon ReOrder}"
+                      CommandParameter="{Binding}"
+                      Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ChangeOrderCommand}"
+                    />
+                    <f:SymbolIcon
+                      Symbol="ReOrder"
+                      Classes="s-20 align-center"
+                      ih:InputElementAssist.IsDragHandle="True"
+                      IsVisible="{OnPlatform  Default=True, Android=False, iOS=False}"
+                    />
+                  </Panel>
 
-                                    <ToggleButton Grid.Column="1"
-                                                  Classes="s-40"
-                                                  IsChecked="{Binding IsCanDo, Mode=OneWay, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoIsCanDo.CanIncomplete}}"
-                                                  IsVisible="{Binding IsCanDo, Converter={x:Static i:IsNotValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoIsCanDo.None}}"
-                                                  CommandParameter="{Binding}"
-                                                  Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.SwitchToDoCommand}">
-                                        <f:SymbolIcon Symbol="Checkmark"
-                                                      Classes="h2 align-center"
-                                                      IsVisible="{Binding IsCanDo, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoIsCanDo.CanIncomplete}}" />
-                                    </ToggleButton>
+                  <ToggleButton
+                    Grid.Column="1"
+                    Classes="s-40"
+                    IsChecked="{Binding IsCanDo, Mode=OneWay, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoIsCanDo.CanIncomplete}}"
+                    IsVisible="{Binding IsCanDo, Converter={x:Static i:IsNotValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoIsCanDo.None}}"
+                    CommandParameter="{Binding}"
+                    Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.SwitchToDoCommand}"
+                  >
+                    <f:SymbolIcon
+                      Symbol="Checkmark"
+                      Classes="h2 align-center"
+                      IsVisible="{Binding IsCanDo, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoIsCanDo.CanIncomplete}}"
+                    />
+                  </ToggleButton>
 
-                                    <Grid Grid.Column="2" Classes="align-left-center m-l-5" RowDefinitions="Auto,Auto">
-                                        <TextBlock Classes="text-wrap h5"
-                                                   Classes.miss="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Miss}}"
-                                                   Classes.ready-for-complete="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ReadyForComplete}}"
-                                                   Classes.planned="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Planned}}"
-                                                   Classes.completed="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Completed}}"
-                                                   Classes.coming-soon="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ComingSoon}}"
-                                                   Text="{Binding Name}" />
+                  <Grid
+                    Grid.Column="2"
+                    Classes="align-left-center m-l-5"
+                    RowDefinitions="Auto,Auto"
+                  >
+                    <TextBlock
+                      Classes="text-wrap h5"
+                      Classes.miss="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Miss}}"
+                      Classes.ready-for-complete="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ReadyForComplete}}"
+                      Classes.planned="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Planned}}"
+                      Classes.completed="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Completed}}"
+                      Classes.coming-soon="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ComingSoon}}"
+                      Text="{Binding Name}"
+                    />
 
-                                        <Button Grid.Row="1"
-                                                Classes="p-4 m-0"
-                                                Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.OpenParentCommand}"
-                                                CommandParameter="{Binding Active}"
-                                                IsVisible="{Binding Active, Converter={x:Static i:IsNotValueConverter.Instance}, ConverterParameter={x:Null}}">
-                                            <TextBlock Text="{Binding Active.Name}"
-                                                       Classes="text-wrap align-center small" />
-                                        </Button>
-                                    </Grid>
-                                </Grid>
+                    <Button
+                      Grid.Row="1"
+                      Classes="p-4 m-0"
+                      Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.OpenParentCommand}"
+                      CommandParameter="{Binding Active}"
+                      IsVisible="{Binding Active, Converter={x:Static i:IsNotValueConverter.Instance}, ConverterParameter={x:Null}}"
+                    >
+                      <TextBlock
+                        Text="{Binding Active.Name}"
+                        Classes="text-wrap align-center small"
+                      />
+                    </Button>
+                  </Grid>
+                </Grid>
 
-                                <TextBlock Grid.Row="2"
-                                           Classes="small"
-                                           Classes.due-date-tomorrow="{Binding IsDueDateTomorrow}"
-                                           IsVisible="{Binding HasDueDate}"
-                                           Text="{Binding DueDate, Converter={x:Static i:EnumLocalizationConverter.Instance}}" />
+                <TextBlock
+                  Grid.Row="2"
+                  Classes="small"
+                  Classes.due-date-tomorrow="{Binding IsDueDateTomorrow}"
+                  IsVisible="{Binding HasDueDate}"
+                  Text="{Binding DueDate, Converter={x:Static i:EnumLocalizationConverter.Instance}}"
+                />
+              </Grid>
 
-                            </Grid>
+              <StackPanel Grid.Column="1" Classes="align-center">
+                <StackPanel Classes="horizontal align-right">
+                  <Button
+                    Content="{af:SymbolIcon Edit}"
+                    CommandParameter="{Binding}"
+                    Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowEditToDoCommand}"
+                  />
+                  <Button
+                    Classes="danger"
+                    Content="{af:SymbolIcon Delete}"
+                    CommandParameter="{Binding}"
+                    Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowDeleteToDoCommand}"
+                  />
+                </StackPanel>
 
-                            <StackPanel Grid.Column="1" Classes="align-center">
-                                <StackPanel Classes="horizontal align-right">
-                                    <Button Content="{af:SymbolIcon Edit}"
-                                            CommandParameter="{Binding}"
-                                            Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowEditToDoCommand}" />
-                                    <Button Classes="danger"
-                                            Content="{af:SymbolIcon Delete}"
-                                            CommandParameter="{Binding}"
-                                            Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowDeleteToDoCommand}" />
-                                </StackPanel>
+                <StackPanel Classes="horizontal align-right">
+                  <Button
+                    Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.SwitchFavoriteCommand}"
+                    CommandParameter="{Binding}"
+                  >
+                    <StackPanel>
+                      <f:SymbolIcon
+                        IsVisible="{Binding IsFavorite}"
+                        Symbol="Star"
+                        IconVariant="Filled"
+                      />
+                      <f:SymbolIcon IsVisible="{Binding !IsFavorite}" Symbol="Star" />
+                    </StackPanel>
+                  </Button>
 
+                  <Button Content="{af:SymbolIcon ReOrderDotsHorizontal}">
+                    <Button.Flyout>
+                      <MenuFlyout>
+                        <MenuItem
+                          Icon="{af:SymbolIcon TreeEvergreen}"
+                          Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowChangeParentCommand}"
+                          CommandParameter="{Binding}"
+                          Header="{DynamicResource Lang.ChangeParent}"
+                        />
+                        <MenuItem
+                          Icon="{af:SymbolIcon ClipboardBulletList}"
+                          Header="{DynamicResource Lang.Clone}"
+                          Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowCloneCommand}"
+                          CommandParameter="{Binding}"
+                        />
+                        <MenuItem
+                          Icon="{af:SymbolIcon Link}"
+                          Header="{DynamicResource Lang.OpenLink}"
+                          Command="{Binding $parent[ui:ToDoListView].ViewModel.InannaCommands.OpenLinkCommand}"
+                          CommandParameter="{Binding Link, Converter={x:Static i:StringToUriConverter.Instance}}"
+                          IsVisible="{Binding Link, Converter={x:Static i:IsNotNullOrWhiteSpaceConverter.Instance}}"
+                        />
+                      </MenuFlyout>
+                    </Button.Flyout>
+                  </Button>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
 
-                                <StackPanel Classes="horizontal align-right">
-                                    <Button Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.SwitchFavoriteCommand}"
-                                            CommandParameter="{Binding}">
-                                        <StackPanel>
-                                            <f:SymbolIcon IsVisible="{Binding IsFavorite}" Symbol="Star" IconVariant="Filled" />
-                                            <f:SymbolIcon IsVisible="{Binding !IsFavorite}"
-                                                          Symbol="Star" />
-                                        </StackPanel>
-                                    </Button>
+            <Panel IsVisible="{Binding !IsDrag}">
+              <Border Classes="for-drop">
+                <Grid RowDefinitions="Auto,*">
+                  <TextBlock
+                    Classes="text-wrap m-l-5 h5 align-center"
+                    Classes.miss="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Miss}}"
+                    Classes.ready-for-complete="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ReadyForComplete}}"
+                    Classes.planned="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Planned}}"
+                    Classes.completed="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Completed}}"
+                    Classes.coming-soon="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ComingSoon}}"
+                    Text="{Binding Name}"
+                  />
 
-                                    <Button Content="{af:SymbolIcon ReOrderDotsHorizontal}">
-                                        <Button.Flyout>
-                                            <MenuFlyout>
-                                                <MenuItem Icon="{af:SymbolIcon TreeEvergreen}"
-                                                          Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowChangeParentCommand}"
-                                                          CommandParameter="{Binding}"
-                                                          Header="{DynamicResource Lang.ChangeParent}" />
-                                                <MenuItem Icon="{af:SymbolIcon ClipboardBulletList}"
-                                                          Header="{DynamicResource Lang.Clone}"
-                                                          Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowCloneCommand}"
-                                                          CommandParameter="{Binding}" />
-                                                <MenuItem Icon="{af:SymbolIcon Link}"
-                                                          Header="{DynamicResource Lang.OpenLink}"
-                                                          Command="{Binding $parent[ui:ToDoListView].ViewModel.InannaCommands.OpenLinkCommand}"
-                                                          CommandParameter="{Binding Link, Converter={x:Static i:StringToUriConverter.Instance}}"
-                                                          IsVisible="{Binding Link, Converter={x:Static i:IsNotNullOrWhiteSpaceConverter.Instance}}" />
-                                            </MenuFlyout>
-                                        </Button.Flyout>
-                                    </Button>
-                                </StackPanel>
-                            </StackPanel>
-                        </Grid>
-
-                        <Panel IsVisible="{Binding !IsDrag}">
-                            <Border Classes="for-drop">
-                                <Grid RowDefinitions="Auto,*">
-                                    <TextBlock Classes="text-wrap m-l-5 h5 align-center"
-                                               Classes.miss="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Miss}}"
-                                               Classes.ready-for-complete="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ReadyForComplete}}"
-                                               Classes.planned="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Planned}}"
-                                               Classes.completed="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.Completed}}"
-                                               Classes.coming-soon="{Binding Status, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoStatus.ComingSoon}}"
-                                               Text="{Binding Name}" />
-
-                                    <Grid Grid.Row="1" Classes="align-stretch" ColumnDefinitions="*,*,*">
-                                        <Panel Tag="DropUp">
-                                            <Rectangle Classes="drop-aria" />
-                                            <TextBlock Classes="align-center m-10 text-wrap"
-                                                       Text="{DynamicResource Lang.Up}" />
-                                        </Panel>
-
-                                        <Panel Grid.Column="1" Tag="DropParent">
-                                            <Rectangle Classes="drop-aria" />
-                                            <TextBlock Classes="align-center m-10 text-wrap"
-                                                       Text="{DynamicResource Lang.Parent}" />
-                                        </Panel>
-
-                                        <Panel Grid.Column="2" Tag="DropDown">
-                                            <Rectangle Classes="drop-aria" />
-                                            <TextBlock Classes="align-center m-10 text-wrap"
-                                                       Text="{DynamicResource Lang.Down}" />
-                                        </Panel>
-                                    </Grid>
-                                </Grid>
-                            </Border>
-                        </Panel>
+                  <Grid Grid.Row="1" Classes="align-stretch" ColumnDefinitions="*,*,*">
+                    <Panel Tag="DropUp">
+                      <Rectangle Classes="drop-aria" />
+                      <TextBlock
+                        Classes="align-center m-10 text-wrap"
+                        Text="{DynamicResource Lang.Up}"
+                      />
                     </Panel>
-                </Button>
-            </DataTemplate>
-        </Setter>
-    </Style>
+
+                    <Panel Grid.Column="1" Tag="DropParent">
+                      <Rectangle Classes="drop-aria" />
+                      <TextBlock
+                        Classes="align-center m-10 text-wrap"
+                        Text="{DynamicResource Lang.Parent}"
+                      />
+                    </Panel>
+
+                    <Panel Grid.Column="2" Tag="DropDown">
+                      <Rectangle Classes="drop-aria" />
+                      <TextBlock
+                        Classes="align-center m-10 text-wrap"
+                        Text="{DynamicResource Lang.Down}"
+                      />
+                    </Panel>
+                  </Grid>
+                </Grid>
+              </Border>
+            </Panel>
+          </Panel>
+        </Button>
+      </DataTemplate>
+    </Setter>
+  </Style>
 </Styles>

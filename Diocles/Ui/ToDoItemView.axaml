@@ -1,90 +1,112 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ui="clr-namespace:Diocles.Ui"
-             xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
-             xmlns:m="clr-namespace:Diocles.Models"
-             xmlns:in="clr-namespace:Inanna.Models;assembly=Inanna"
-             xmlns:hi="clr-namespace:Inanna.Helpers;assembly=Inanna"
-             xmlns:wm="clr-namespace:Weber.Models;assembly=Weber"
-             xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
-             xmlns:md="clr-namespace:LiveMarkdown.Avalonia;assembly=LiveMarkdown.Avalonia"
-             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
-             xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
-             xmlns:is="clr-namespace:Inanna.Services;assembly=Inanna"
-             xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Diocles.Ui.ToDoItemView"
-             x:DataType="ui:ToDoItemViewModel">
-    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
-        <ScrollViewer Classes="horizontal-scroll">
-            <c:PathControl Classes="align-center"
-                           ItemsSource="{Binding Item.Parents}">
-                <c:PathControl.ItemTemplate>
-                    <is:SelectorDataTemplate>
-                        <DataTemplate DataType="{x:Type m:ToDoNotify}">
-                            <Button Classes="align-center"
-                                    Content="{Binding Name}"
-                                    Command="{Binding $parent[ui:ToDoItemView].ViewModel.DioclesCommands.OpenToDosCommand}"
-                                    CommandParameter="{Binding}" />
-                        </DataTemplate>
+﻿<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="clr-namespace:Diocles.Ui"
+  xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
+  xmlns:m="clr-namespace:Diocles.Models"
+  xmlns:in="clr-namespace:Inanna.Models;assembly=Inanna"
+  xmlns:hi="clr-namespace:Inanna.Helpers;assembly=Inanna"
+  xmlns:wm="clr-namespace:Weber.Models;assembly=Weber"
+  xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
+  xmlns:md="clr-namespace:LiveMarkdown.Avalonia;assembly=LiveMarkdown.Avalonia"
+  xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
+  xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+  xmlns:is="clr-namespace:Inanna.Services;assembly=Inanna"
+  xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
+  mc:Ignorable="d"
+  d:DesignWidth="800"
+  d:DesignHeight="450"
+  x:Class="Diocles.Ui.ToDoItemView"
+  x:DataType="ui:ToDoItemViewModel"
+>
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+    <ScrollViewer Classes="horizontal-scroll">
+      <c:PathControl Classes="align-center" ItemsSource="{Binding Item.Parents}">
+        <c:PathControl.ItemTemplate>
+          <is:SelectorDataTemplate>
+            <DataTemplate DataType="{x:Type m:ToDoNotify}">
+              <Button
+                Classes="align-center"
+                Content="{Binding Name}"
+                Command="{Binding $parent[ui:ToDoItemView].ViewModel.DioclesCommands.OpenToDosCommand}"
+                CommandParameter="{Binding}"
+              />
+            </DataTemplate>
 
-                        <DataTemplate DataType="{x:Type in:HomeMark}">
-                            <Button Classes="align-center"
-                                    Content="{ip:SymbolIcon Home}"
-                                    Command="{Binding $parent[ui:ToDoItemView].ViewModel.InannaCommands.NavigateToCommand}"
-                                    CommandParameter="{x:Type ui:RootToDosViewModel}" />
-                        </DataTemplate>
-                    </is:SelectorDataTemplate>
-                </c:PathControl.ItemTemplate>
-            </c:PathControl>
-        </ScrollViewer>
+            <DataTemplate DataType="{x:Type in:HomeMark}">
+              <Button
+                Classes="align-center"
+                Content="{ip:SymbolIcon Home}"
+                Command="{Binding $parent[ui:ToDoItemView].ViewModel.InannaCommands.NavigateToCommand}"
+                CommandParameter="{x:Type ui:RootToDosViewModel}"
+              />
+            </DataTemplate>
+          </is:SelectorDataTemplate>
+        </c:PathControl.ItemTemplate>
+      </c:PathControl>
+    </ScrollViewer>
 
-        <Expander Grid.Row="1"
-                  IsVisible="{Binding Item.Description, Converter={x:Static s:IsNotNullOrWhiteSpaceConverter.Instance}}"
-                  Header="{DynamicResource Lang.Description}">
-            <Panel>
-                <SelectableTextBlock
-                         Classes="text-wrap"
-                         IsVisible="{Binding Item.DescriptionType, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static hm:DescriptionType.PlainText}}"
-                         Text="{Binding Item.Description}" />
-                <md:MarkdownRenderer MarkdownBuilder="{Binding Item.MarkdownBuilder}" />
-            </Panel>
-        </Expander>
+    <Expander
+      Grid.Row="1"
+      IsVisible="{Binding Item.Description, Converter={x:Static s:IsNotNullOrWhiteSpaceConverter.Instance}}"
+      Header="{DynamicResource Lang.Description}"
+    >
+      <Panel>
+        <SelectableTextBlock
+          Classes="text-wrap"
+          IsVisible="{Binding Item.DescriptionType, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static hm:DescriptionType.PlainText}}"
+          Text="{Binding Item.Description}"
+        />
+        <md:MarkdownRenderer MarkdownBuilder="{Binding Item.MarkdownBuilder}" />
+      </Panel>
+    </Expander>
 
-        <Expander Grid.Row="2"
-                  IsVisible="{Binding Files.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static hi:Numbers.Int32_0}}"
-                  Header="{DynamicResource Lang.Files}">
-            <ScrollViewer Classes="horizontal-scroll">
-                <ItemsControl Classes="align-left horizontal-stack" ItemsSource="{Binding Files}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Button Classes="mini"
-                                    Command="{Binding $parent[ui:ToDoItemView].ViewModel.ShowImageCommand}"
-                                    CommandParameter="{Binding}">
-                                <Panel>
-                                    <Image Classes="h-100"
-                                           Source="{Binding Image}"
-                                           IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Image}}" />
-                                    <f:SymbolIcon Classes="s-100"
-                                                               Symbol="DocumentPdf"
-                                                               IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Pdf}}" />
-                                    <f:SymbolIcon Classes="s-100"
-                                                  Symbol="Copy"
-                                                   IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Unknown}}" />
-                                </Panel>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
-        </Expander>
+    <Expander
+      Grid.Row="2"
+      IsVisible="{Binding Files.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static hi:Numbers.Int32_0}}"
+      Header="{DynamicResource Lang.Files}"
+    >
+      <ScrollViewer Classes="horizontal-scroll">
+        <ItemsControl Classes="align-left horizontal-stack" ItemsSource="{Binding Files}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Button
+                Classes="mini"
+                Command="{Binding $parent[ui:ToDoItemView].ViewModel.ShowImageCommand}"
+                CommandParameter="{Binding}"
+              >
+                <Panel>
+                  <Image
+                    Classes="h-100"
+                    Source="{Binding Image}"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Image}}"
+                  />
+                  <f:SymbolIcon
+                    Classes="s-100"
+                    Symbol="DocumentPdf"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Pdf}}"
+                  />
+                  <f:SymbolIcon
+                    Classes="s-100"
+                    Symbol="Copy"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Unknown}}"
+                  />
+                </Panel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Expander>
 
-        <ContentControl Grid.Row="3" Content="{Binding List}" />
-        <Button Grid.Row="4"
-                Classes="align-stretch content-align-center h1"
-                Content="{DynamicResource Lang.Create}"
-                Command="{Binding ShowCreateViewCommand}" />
-    </Grid>
+    <ContentControl Grid.Row="3" Content="{Binding List}" />
+    <Button
+      Grid.Row="4"
+      Classes="align-stretch content-align-center h1"
+      Content="{DynamicResource Lang.Create}"
+      Command="{Binding ShowCreateViewCommand}"
+    />
+  </Grid>
 </UserControl>

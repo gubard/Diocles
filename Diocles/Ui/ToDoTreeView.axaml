@@ -1,25 +1,31 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ui="clr-namespace:Diocles.Ui"
-             xmlns:dm="clr-namespace:Diocles.Models"
-             xmlns:s="clr-namespace:Diocles.Services"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Diocles.Ui.ToDoTreeView"
-             x:DataType="ui:ToDoTreeViewModel">
-    <TreeView ItemsSource="{Binding Roots}" SelectedItem="{Binding Selected}">
-        <TreeView.Styles>
-            <Style Selector="TreeViewItem" x:DataType="dm:ToDoNotify">
-                <Setter Property="IsVisible"
-                        Value="{Binding Converter={x:Static s:ToDoNotifyTreeVisibleConverter.Instance}}" />
-            </Style>
-        </TreeView.Styles>
+﻿<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="clr-namespace:Diocles.Ui"
+  xmlns:dm="clr-namespace:Diocles.Models"
+  xmlns:s="clr-namespace:Diocles.Services"
+  mc:Ignorable="d"
+  d:DesignWidth="800"
+  d:DesignHeight="450"
+  x:Class="Diocles.Ui.ToDoTreeView"
+  x:DataType="ui:ToDoTreeViewModel"
+>
+  <TreeView ItemsSource="{Binding Roots}" SelectedItem="{Binding Selected}">
+    <TreeView.Styles>
+      <Style Selector="TreeViewItem" x:DataType="dm:ToDoNotify">
+        <Setter
+          Property="IsVisible"
+          Value="{Binding Converter={x:Static s:ToDoNotifyTreeVisibleConverter.Instance}}"
+        />
+      </Style>
+    </TreeView.Styles>
 
-        <TreeView.ItemTemplate>
-            <TreeDataTemplate ItemsSource="{Binding Children}">
-                <TextBlock Text="{Binding Name}" />
-            </TreeDataTemplate>
-        </TreeView.ItemTemplate>
-    </TreeView>
+    <TreeView.ItemTemplate>
+      <TreeDataTemplate ItemsSource="{Binding Children}">
+        <TextBlock Text="{Binding Name}" />
+      </TreeDataTemplate>
+    </TreeView.ItemTemplate>
+  </TreeView>
 </UserControl>

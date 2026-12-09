@@ -1,7 +1,9 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StyleInclude Source="ItemsControl.axaml" />
-    <StyleInclude Source="ListBox.axaml" />
-    <StyleInclude Source="TextBlock.axaml" />
-    <StyleInclude Source="GridColumnStackPanel.axaml" />
+﻿<Styles
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+  <StyleInclude Source="ItemsControl.axaml" />
+  <StyleInclude Source="ListBox.axaml" />
+  <StyleInclude Source="TextBlock.axaml" />
+  <StyleInclude Source="GridColumnStackPanel.axaml" />
 </Styles>

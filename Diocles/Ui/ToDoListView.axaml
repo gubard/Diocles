@@ -1,343 +1,433 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:ui="clr-namespace:Diocles.Ui"
-             xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
-             xmlns:m="clr-namespace:Diocles.Models"
-             xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
-             xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Diocles.Ui.ToDoListView"
-             x:DataType="ui:ToDoListViewModel">
-    <Grid RowDefinitions="Auto,*">
-        <StackPanel Classes="horizontal">
-            <StackPanel.Styles>
-                <Style Selector=":is(TopLevel):extra-small ListBox.adaptive">
-                    <Setter Property="IsVisible" Value="False"/>
-                </Style>
+﻿<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:ui="clr-namespace:Diocles.Ui"
+  xmlns:c="clr-namespace:Inanna.Controls;assembly=Inanna"
+  xmlns:m="clr-namespace:Diocles.Models"
+  xmlns:h="clr-namespace:Inanna.Helpers;assembly=Inanna"
+  xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
+  mc:Ignorable="d"
+  d:DesignWidth="800"
+  d:DesignHeight="450"
+  x:Class="Diocles.Ui.ToDoListView"
+  x:DataType="ui:ToDoListViewModel"
+>
+  <Grid RowDefinitions="Auto,*">
+    <StackPanel Classes="horizontal">
+      <StackPanel.Styles>
+        <Style Selector=":is(TopLevel):extra-small ListBox.adaptive">
+          <Setter Property="IsVisible" Value="False" />
+        </Style>
 
-                <Style Selector="ComboBox.adaptive">
-                    <Setter Property="IsVisible" Value="False"/>
-                </Style>
+        <Style Selector="ComboBox.adaptive">
+          <Setter Property="IsVisible" Value="False" />
+        </Style>
 
-                <Style Selector=":is(TopLevel):extra-small ComboBox.adaptive">
-                    <Setter Property="IsVisible" Value="True"/>
-                </Style>
-            </StackPanel.Styles>
+        <Style Selector=":is(TopLevel):extra-small ComboBox.adaptive">
+          <Setter Property="IsVisible" Value="True" />
+        </Style>
+      </StackPanel.Styles>
 
-            <StackPanel>
-                <TextBlock Classes="field" Text="{DynamicResource Lang.GroupBy}" />
-                <ListBox Classes="enum horizontal-wrap adaptive" SelectedItem="{Binding GroupBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}" />
-                <ComboBox Classes="enum adaptive" SelectedItem="{Binding GroupBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}" />
+      <StackPanel>
+        <TextBlock Classes="field" Text="{DynamicResource Lang.GroupBy}" />
+        <ListBox
+          Classes="enum horizontal-wrap adaptive"
+          SelectedItem="{Binding GroupBy}"
+          ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}"
+        />
+        <ComboBox
+          Classes="enum adaptive"
+          SelectedItem="{Binding GroupBy}"
+          ItemsSource="{h:EnumValues {x:Type m:ToDoGroupBy}}"
+        />
+      </StackPanel>
+
+      <StackPanel>
+        <TextBlock Classes="field" Text="{DynamicResource Lang.OrderBy}" />
+        <ListBox
+          Classes="enum horizontal-wrap adaptive"
+          SelectedItem="{Binding OrderBy}"
+          ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}"
+        />
+        <ComboBox
+          Classes="enum adaptive"
+          SelectedItem="{Binding OrderBy}"
+          ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}"
+        />
+      </StackPanel>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Classes="vertical-scroll">
+      <StackPanel>
+        <Expander IsVisible="{Binding Favorites.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+          <Expander.Header>
+            <StackPanel Classes="horizontal align-center">
+              <TextBlock Classes="align-center" Text="{DynamicResource Lang.Favorites}" />
+              <TextBlock Classes="field" Text="{Binding  Favorites.Count}" />
             </StackPanel>
+          </Expander.Header>
 
-            <StackPanel>
-                <TextBlock Classes="field" Text="{DynamicResource Lang.OrderBy}" />
-                <ListBox Classes="enum horizontal-wrap adaptive" SelectedItem="{Binding OrderBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}" />
-                <ComboBox Classes="enum adaptive" SelectedItem="{Binding OrderBy}" ItemsSource="{h:EnumValues {x:Type m:ToDoOrderBy}}" />
-            </StackPanel>
-        </StackPanel>
+          <StackPanel>
+            <ItemsControl
+              IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+              Classes="todo-view"
+              ItemsSource="{Binding Favorites}"
+            />
+            <ListBox
+              ItemsSource="{Binding Favorites}"
+              SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+              IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+              Classes="todo-view"
+            />
+          </StackPanel>
+        </Expander>
 
-        <ScrollViewer Grid.Row="1" Classes="vertical-scroll">
-            <StackPanel>
-                <Expander
-                    IsVisible="{Binding Favorites.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                    <Expander.Header>
-                        <StackPanel Classes="horizontal align-center">
-                            <TextBlock Classes="align-center" Text="{DynamicResource Lang.Favorites}" />
-                            <TextBlock Classes="field" Text="{Binding  Favorites.Count}" />
-                        </StackPanel>
-                    </Expander.Header>
+        <Panel>
+          <StackPanel IsVisible="{Binding Items.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+            <Expander IsVisible="{Binding GroupBy, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:ToDoGroupBy.None}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Tasks}" />
+                  <TextBlock Classes="field" Text="{Binding  Items.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                    <StackPanel>
-                        <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                      Classes="todo-view" ItemsSource="{Binding Favorites}" />
-                        <ListBox ItemsSource="{Binding Favorites}"
-                                 SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                 IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}" Classes="todo-view" />
-                    </StackPanel>
-                </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Items}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Items}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
+          </StackPanel>
 
-                <Panel>
-                    <StackPanel
-                        IsVisible="{Binding Items.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                        <Expander
-                            IsVisible="{Binding GroupBy, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:ToDoGroupBy.None}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Tasks}" />
-                                    <TextBlock Classes="field" Text="{Binding  Items.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+          <c:GridColumnStackPanel
+            Classes="todo-view"
+            FixedColumns="False"
+            IsVisible="{Binding GroupBy, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:ToDoGroupBy.Type}}"
+          >
+            <Expander IsVisible="{Binding Circle.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Circle}" />
+                  <TextBlock Classes="field" Text="{Binding  Circle.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Items}" />
-                                <ListBox ItemsSource="{Binding Items}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
-                    </StackPanel>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Circle}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Circle}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                    <c:GridColumnStackPanel Classes="todo-view"
-                                            FixedColumns="False"
-                                            IsVisible="{Binding GroupBy, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:ToDoGroupBy.Type}}">
-                        <Expander
-                            IsVisible="{Binding Circle.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Circle}" />
-                                    <TextBlock Classes="field" Text="{Binding  Circle.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding Group.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Group}" />
+                  <TextBlock Classes="field" Text="{Binding  Group.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Circle}" />
-                                <ListBox ItemsSource="{Binding Circle}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Group}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Group}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding Group.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Group}" />
-                                    <TextBlock Classes="field" Text="{Binding  Group.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding Periodicity.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Periodicity}" />
+                  <TextBlock Classes="field" Text="{Binding  Periodicity.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Group}" />
-                                <ListBox ItemsSource="{Binding Group}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Periodicity}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Periodicity}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding Periodicity.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Periodicity}" />
-                                    <TextBlock Classes="field" Text="{Binding  Periodicity.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding PeriodicityOffset.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock
+                    Classes="align-center"
+                    Text="{DynamicResource Lang.PeriodicityOffset}"
+                  />
+                  <TextBlock Classes="field" Text="{Binding  PeriodicityOffset.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Periodicity}" />
-                                <ListBox ItemsSource="{Binding Periodicity}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding PeriodicityOffset}"
+                />
+                <ListBox
+                  ItemsSource="{Binding PeriodicityOffset}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding PeriodicityOffset.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.PeriodicityOffset}" />
-                                    <TextBlock Classes="field" Text="{Binding  PeriodicityOffset.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding FixedDate.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.FixedDate}" />
+                  <TextBlock Classes="field" Text="{Binding  FixedDate.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding PeriodicityOffset}" />
-                                <ListBox ItemsSource="{Binding PeriodicityOffset}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding FixedDate}"
+                />
+                <ListBox
+                  ItemsSource="{Binding FixedDate}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding FixedDate.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.FixedDate}" />
-                                    <TextBlock Classes="field" Text="{Binding  FixedDate.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding Reference.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Reference}" />
+                  <TextBlock Classes="field" Text="{Binding  Reference.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding FixedDate}" />
-                                <ListBox ItemsSource="{Binding FixedDate}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Reference}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Reference}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding Reference.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Reference}" />
-                                    <TextBlock Classes="field" Text="{Binding  Reference.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding Step.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Step}" />
+                  <TextBlock Classes="field" Text="{Binding  Step.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Reference}" />
-                                <ListBox ItemsSource="{Binding Reference}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Step}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Step}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding Step.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Step}" />
-                                    <TextBlock Classes="field" Text="{Binding  Step.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding Value.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Value}" />
+                  <TextBlock Classes="field" Text="{Binding  Value.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Step}" />
-                                <ListBox ItemsSource="{Binding Step}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Value}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Value}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
+          </c:GridColumnStackPanel>
 
-                        <Expander
-                            IsVisible="{Binding Value.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Value}" />
-                                    <TextBlock Classes="field" Text="{Binding  Value.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+          <c:GridColumnStackPanel
+            Classes="todo-view"
+            FixedColumns="False"
+            IsVisible="{Binding GroupBy, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:ToDoGroupBy.Status}}"
+          >
+            <Expander IsVisible="{Binding Miss.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Miss}" />
+                  <TextBlock Classes="field" Text="{Binding  Miss.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Value}" />
-                                <ListBox ItemsSource="{Binding Value}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
-                    </c:GridColumnStackPanel>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Miss}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Miss}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                    <c:GridColumnStackPanel Classes="todo-view"
-                                            FixedColumns="False"
-                                            IsVisible="{Binding GroupBy, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static m:ToDoGroupBy.Status}}">
-                        <Expander
-                            IsVisible="{Binding Miss.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Miss}" />
-                                    <TextBlock Classes="field" Text="{Binding  Miss.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding ReadyForComplete.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock
+                    Classes="align-center"
+                    Text="{DynamicResource Lang.ReadyForComplete}"
+                  />
+                  <TextBlock Classes="field" Text="{Binding  ReadyForComplete.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Miss}" />
-                                <ListBox ItemsSource="{Binding Miss}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding ReadyForComplete}"
+                />
+                <ListBox
+                  ItemsSource="{Binding ReadyForComplete}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding ReadyForComplete.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.ReadyForComplete}" />
-                                    <TextBlock Classes="field" Text="{Binding  ReadyForComplete.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding ComingSoon.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.ComingSoon}" />
+                  <TextBlock Classes="field" Text="{Binding  ComingSoon.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding ReadyForComplete}" />
-                                <ListBox ItemsSource="{Binding ReadyForComplete}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding ComingSoon}"
+                />
+                <ListBox
+                  ItemsSource="{Binding ComingSoon}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding ComingSoon.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.ComingSoon}" />
-                                    <TextBlock Classes="field" Text="{Binding  ComingSoon.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding Planned.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Planned}" />
+                  <TextBlock Classes="field" Text="{Binding  Planned.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding ComingSoon}" />
-                                <ListBox ItemsSource="{Binding ComingSoon}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Planned}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Planned}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
 
-                        <Expander
-                            IsVisible="{Binding Planned.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Planned}" />
-                                    <TextBlock Classes="field" Text="{Binding  Planned.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
+            <Expander IsVisible="{Binding Completed.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
+              <Expander.Header>
+                <StackPanel Classes="horizontal align-center">
+                  <TextBlock Classes="align-center" Text="{DynamicResource Lang.Completed}" />
+                  <TextBlock Classes="field" Text="{Binding  Completed.Count}" />
+                </StackPanel>
+              </Expander.Header>
 
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Planned}" />
-                                <ListBox ItemsSource="{Binding Planned}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
-
-                        <Expander
-                            IsVisible="{Binding Completed.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static h:Numbers.Int32_0}}">
-                            <Expander.Header>
-                                <StackPanel Classes="horizontal align-center">
-                                    <TextBlock Classes="align-center" Text="{DynamicResource Lang.Completed}" />
-                                    <TextBlock Classes="field" Text="{Binding  Completed.Count}" />
-                                </StackPanel>
-                            </Expander.Header>
-
-                            <StackPanel>
-                                <ItemsControl IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
-                                              Classes="todo-view" ItemsSource="{Binding Completed}" />
-                                <ListBox ItemsSource="{Binding Completed}"
-                                         SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
-                                         IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
-                                         Classes="todo-view" />
-                            </StackPanel>
-                        </Expander>
-                    </c:GridColumnStackPanel>
-                </Panel>
-            </StackPanel>
-        </ScrollViewer>
-    </Grid>
+              <StackPanel>
+                <ItemsControl
+                  IsVisible="{Binding !$parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                  ItemsSource="{Binding Completed}"
+                />
+                <ListBox
+                  ItemsSource="{Binding Completed}"
+                  SelectionMode="{OnPlatform Android={x:Static h:UiHelper.MultipleToggle}, iOS={x:Static h:UiHelper.MultipleToggle}, Default={x:Static SelectionMode.Multiple}}"
+                  IsVisible="{Binding $parent[m:IToDosView].ViewModel.IsMulti}"
+                  Classes="todo-view"
+                />
+              </StackPanel>
+            </Expander>
+          </c:GridColumnStackPanel>
+        </Panel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
 </UserControl>
