@@ -44,7 +44,7 @@
                                                   IsVisible="{Binding IsCanDo, Converter={x:Static i:IsNotValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoIsCanDo.None}}"
                                                   CommandParameter="{Binding}"
                                                   Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.SwitchToDoCommand}">
-                                        <f:SymbolIcon Symbol="Check"
+                                        <f:SymbolIcon Symbol="Checkmark"
                                                       Classes="h2 align-center"
                                                       IsVisible="{Binding IsCanDo, Converter={x:Static i:IsValueConverter.Instance}, ConverterParameter={x:Static hm:ToDoIsCanDo.CanIncomplete}}" />
                                     </ToggleButton>
@@ -106,7 +106,7 @@
                                                           Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowChangeParentCommand}"
                                                           CommandParameter="{Binding}"
                                                           Header="{DynamicResource Lang.ChangeParent}" />
-                                                <MenuItem Icon="{af:SymbolIcon Insert}"
+                                                <MenuItem Icon="{af:SymbolIcon ClipboardBulletList}"
                                                           Header="{DynamicResource Lang.Clone}"
                                                           Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ShowCloneCommand}"
                                                           CommandParameter="{Binding}" />

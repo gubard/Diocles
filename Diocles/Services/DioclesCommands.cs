@@ -648,7 +648,7 @@ public sealed class DioclesCommands : Commands
                 _showClonesCommand.Value,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.Clone"),
-                Symbol.Insert
+                Symbol.ClipboardBulletList
             ),
         };
     }
@@ -679,7 +679,7 @@ public sealed class DioclesCommands : Commands
                 ShowCloneCommand,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.Clone"),
-                Symbol.Insert
+                Symbol.ClipboardBulletList
             ),
             new(
                 ShowDeleteToDoCommand,

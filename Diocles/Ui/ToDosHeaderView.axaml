@@ -9,7 +9,7 @@
              x:DataType="ui:ToDosHeaderViewModel">
     <Grid ColumnDefinitions="Auto,*,Auto">
         <StackPanel Classes="horizontal">
-            <ToggleButton Content="{m:SymbolIcon Checkbox1}" IsChecked="{Binding IsMulti}" />
+            <ToggleButton Content="{m:SymbolIcon CheckboxChecked}" IsChecked="{Binding IsMulti}" />
             <Button Content="{m:SymbolIcon ArrowForward}"
                     Command="{Binding DioclesCommands.OpenCurrentToDoCommand}" />
         </StackPanel>

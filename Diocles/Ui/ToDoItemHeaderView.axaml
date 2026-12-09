@@ -10,7 +10,7 @@
     <Panel>
         <Grid ColumnDefinitions="Auto,*,Auto">
             <StackPanel Classes="horizontal">
-                <ToggleButton Content="{ip:SymbolIcon Checkbox1}" IsChecked="{Binding IsMulti}" />
+                <ToggleButton Content="{ip:SymbolIcon CheckboxChecked}" IsChecked="{Binding IsMulti}" />
                 <Button Content="{ip:SymbolIcon ArrowForward}"
                         Command="{Binding DioclesCommands.OpenCurrentToDoCommand}" />
             </StackPanel>
