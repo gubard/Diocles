@@ -667,7 +667,7 @@ public sealed class DioclesCommands : Commands
                 SwitchFavoriteCommand,
                 parameter,
                 _appResourceService.GetResource<string>("Lang.IsFavorite"),
-                Symbol.ThumbLike
+                Symbol.Star
             ),
             new(
                 ShowChangeParentCommand,
