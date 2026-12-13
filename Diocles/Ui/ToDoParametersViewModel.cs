@@ -23,6 +23,7 @@ using Inanna.Models;
 using Inanna.Services;
 using Inanna.Ui;
 using Neotoma.Contract.Models;
+using Weber.Enums;
 using Weber.Helpers;
 using Weber.Models;
 using Weber.Services;
@@ -643,16 +644,19 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
         SetValidation(nameof(WeeklyDays), () => _toDoValidator.Validate(this, nameof(WeeklyDays)));
         SetValidation(nameof(Reference), () => _toDoValidator.Validate(this, nameof(Reference)));
 
-        SetValidation(nameof(Description), () =>
-            _toDoValidator.Validate(Description, nameof(Description))
+        SetValidation(
+            nameof(Description),
+            () => _toDoValidator.Validate(Description, nameof(Description))
         );
 
-        SetValidation(nameof(AnnuallyDays), () =>
-            _toDoValidator.Validate(this, nameof(AnnuallyDays))
+        SetValidation(
+            nameof(AnnuallyDays),
+            () => _toDoValidator.Validate(this, nameof(AnnuallyDays))
         );
 
-        SetValidation(nameof(MonthlyDays), () =>
-            _toDoValidator.Validate(this, nameof(MonthlyDays))
+        SetValidation(
+            nameof(MonthlyDays),
+            () => _toDoValidator.Validate(this, nameof(MonthlyDays))
         );
     }
 

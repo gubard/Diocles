@@ -13,6 +13,7 @@
   xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
   xmlns:sys="clr-namespace:System;assembly=System.Runtime"
   xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
+  xmlns:enums="clr-namespace:Weber.Enums;assembly=Weber"
   mc:Ignorable="d"
   d:DesignWidth="800"
   d:DesignHeight="450"
@@ -555,30 +556,30 @@
                   <Image
                     Classes="h-100"
                     Source="{Binding Image}"
-                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Image}}"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static enums:FileObjectNotifyType.Image}}"
                   />
                   <f:SymbolIcon
                     Classes="s-100"
                     Symbol="DocumentPdf"
-                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Pdf}}"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static enums:FileObjectNotifyType.Pdf}}"
                   />
                   <f:SymbolIcon
                     Classes="s-100"
                     Symbol="Copy"
-                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Unknown}}"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static enums:FileObjectNotifyType.Unknown}}"
                   />
                   <f:SymbolIcon
                     Classes="s-100"
                     Symbol="Dismiss"
                     Foreground="{DynamicResource SystemErrorTextColor}"
-                    IsVisible="{Binding Status, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyStatus.Deleted}}"
+                    IsVisible="{Binding Status, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static enums:FileObjectNotifyStatus.Deleted}}"
                   />
                   <Button
                     Classes="align-right-top"
                     Content="{ip:SymbolIcon Delete}"
                     Command="{Binding $parent[ui:ToDoParametersView].ViewModel.DeleteFileCommand}"
                     CommandParameter="{Binding}"
-                    IsVisible="{Binding Status, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyStatus.Deleted}}"
+                    IsVisible="{Binding Status, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static enums:FileObjectNotifyStatus.Deleted}}"
                   />
                 </Panel>
               </DataTemplate>

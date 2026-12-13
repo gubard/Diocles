@@ -15,6 +15,7 @@
   xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
   xmlns:is="clr-namespace:Inanna.Services;assembly=Inanna"
   xmlns:f="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
+  xmlns:enums="clr-namespace:Weber.Enums;assembly=Weber"
   mc:Ignorable="d"
   d:DesignWidth="800"
   d:DesignHeight="450"
@@ -81,17 +82,17 @@
                   <Image
                     Classes="h-100"
                     Source="{Binding Image}"
-                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Image}}"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static enums:FileObjectNotifyType.Image}}"
                   />
                   <f:SymbolIcon
                     Classes="s-100"
                     Symbol="DocumentPdf"
-                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Pdf}}"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static enums:FileObjectNotifyType.Pdf}}"
                   />
                   <f:SymbolIcon
                     Classes="s-100"
                     Symbol="Copy"
-                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static wm:FileObjectNotifyType.Unknown}}"
+                    IsVisible="{Binding Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static enums:FileObjectNotifyType.Unknown}}"
                   />
                 </Panel>
               </Button>

@@ -1,5 +1,6 @@
 ﻿using System.Runtime.CompilerServices;
 using Gaia.Models;
+using Weber.Enums;
 using Weber.Models;
 using Weber.Services;
 
