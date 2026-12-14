@@ -18,7 +18,11 @@
       <TextBox x:Name="SearchTextTextBox" Text="{Binding SearchText}" />
 
       <TextBlock Classes="field" Text="{DynamicResource Lang.Type}" />
-      <ListBox Classes="enum" SelectedItems="{Binding Types}" ItemsSource="{h:EnumValues {x:Type m:ToDoType}}" />
+      <ListBox
+        Classes="enum"
+        SelectedItems="{Binding Types}"
+        ItemsSource="{h:EnumValues {x:Type m:ToDoType}}"
+      />
     </StackPanel>
 
     <ContentControl Grid.Row="1" Content="{Binding List}" />
