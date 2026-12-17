@@ -8,7 +8,6 @@
   xmlns:m="clr-namespace:Diocles.Models"
   xmlns:in="clr-namespace:Inanna.Models;assembly=Inanna"
   xmlns:hi="clr-namespace:Inanna.Helpers;assembly=Inanna"
-  xmlns:wm="clr-namespace:Weber.Models;assembly=Weber"
   xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
   xmlns:md="clr-namespace:LiveMarkdown.Avalonia;assembly=LiveMarkdown.Avalonia"
   xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
@@ -22,8 +21,28 @@
   x:Class="Diocles.Ui.ToDoItemView"
   x:DataType="ui:ToDoItemViewModel"
 >
-  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
-    <ScrollViewer Classes="horizontal-scroll">
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+    <Panel>
+      <ScrollViewer Classes="horizontal-scroll">
+        <TextBlock Classes="h2 align-left-center" Text="{Binding Item.Name}" />
+      </ScrollViewer>
+
+      <Border Classes="for-drop">
+        <Grid DataContext="{Binding Item}" ColumnDefinitions="*,*">
+          <Panel Tag="DropUp">
+            <Rectangle Classes="drop-aria" />
+            <TextBlock Classes="align-center m-10" Text="{DynamicResource Lang.Up}" />
+          </Panel>
+
+          <Panel Grid.Column="1" Tag="DropDown">
+            <Rectangle Classes="drop-aria" />
+            <TextBlock Classes="align-center m-10" Text="{DynamicResource Lang.Down}" />
+          </Panel>
+        </Grid>
+      </Border>
+    </Panel>
+
+    <ScrollViewer Grid.Row="1" Classes="horizontal-scroll">
       <c:PathControl Classes="align-center" ItemsSource="{Binding Item.Parents}">
         <c:PathControl.ItemTemplate>
           <is:SelectorDataTemplate>
@@ -50,7 +69,7 @@
     </ScrollViewer>
 
     <Expander
-      Grid.Row="1"
+      Grid.Row="2"
       IsVisible="{Binding Item.Description, Converter={x:Static s:IsNotNullOrWhiteSpaceConverter.Instance}}"
       Header="{DynamicResource Lang.Description}"
     >
@@ -65,7 +84,7 @@
     </Expander>
 
     <Expander
-      Grid.Row="2"
+      Grid.Row="3"
       IsVisible="{Binding Files.Count, Converter={x:Static s:IsNotValueConverter.Instance}, ConverterParameter={x:Static hi:Numbers.Int32_0}}"
       Header="{DynamicResource Lang.Files}"
     >
@@ -102,9 +121,9 @@
       </ScrollViewer>
     </Expander>
 
-    <ContentControl Grid.Row="3" Content="{Binding List}" />
+    <ContentControl Grid.Row="4" Content="{Binding List}" />
     <Button
-      Grid.Row="4"
+      Grid.Row="5"
       Classes="align-stretch content-align-center h1"
       Content="{DynamicResource Lang.Create}"
       Command="{Binding ShowCreateViewCommand}"

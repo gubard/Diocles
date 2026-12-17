@@ -1,8 +1,8 @@
-using Diocles.Controls;
+using Avalonia.Controls;
 
 namespace Diocles.Ui;
 
-public sealed partial class ToDoItemHeaderView : ToDoDropUserControl
+public sealed partial class ToDoItemHeaderView : UserControl
 {
     public ToDoItemHeaderView()
     {
