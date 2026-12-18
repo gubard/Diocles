@@ -24,7 +24,7 @@
   <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
     <Panel>
       <ScrollViewer Classes="horizontal-scroll">
-        <TextBlock Classes="h2 align-left-center" Text="{Binding Item.Name}" />
+        <SelectableTextBlock Classes="h2 align-left-center m-5" Text="{Binding Item.Name}" />
       </ScrollViewer>
 
       <Border Classes="for-drop">
