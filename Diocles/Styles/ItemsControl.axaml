@@ -35,16 +35,20 @@
                     <Button
                       Classes="align-stretch mini"
                       IsVisible="{OnPlatform Default=False, Android=True, iOS=True, Browser=True}"
-                      Content="{af:SymbolIcon ReOrder}"
                       CommandParameter="{Binding}"
                       Command="{Binding $parent[ui:ToDoListView].ViewModel.DioclesCommands.ChangeOrderCommand}"
-                    />
-                    <f:SymbolIcon
-                      Symbol="ReOrder"
-                      Classes="s-20 align-center"
-                      ih:InputElementAssist.IsDragHandle="True"
+                    >
+                      <f:SymbolIcon Symbol="ReOrder" Classes="s-20 align-center" />
+                    </Button>
+
+                    <Panel
+                      Classes="align-stretch"
+                      Background="Transparent"
                       IsVisible="{OnPlatform  Default=True, Android=False, iOS=False}"
-                    />
+                      ih:InputElementAssist.IsDragHandle="True"
+                    >
+                      <f:SymbolIcon Symbol="ReOrder" Classes="s-20 align-center" />
+                    </Panel>
                   </Panel>
 
                   <ToggleButton
