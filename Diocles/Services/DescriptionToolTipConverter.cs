@@ -1,12 +1,10 @@
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
-using Diocles.Helpers;
 using Diocles.Models;
 using Gaia.Helpers;
 using Hestia.Contract.Models;
 using Inanna.Models;
-using LiveMarkdown.Avalonia;
 
 namespace Diocles.Services;
 
@@ -38,15 +36,11 @@ public sealed class DescriptionToolTipConverter : IValueConverter
                 Classes = { "h6" },
                 Text = p.Cut(item.Description),
             },
-            DescriptionType.Markdown => new MarkdownRenderer
-            {
-                MarkdownBuilder = new ObservableStringBuilder().AppendStr(p.Cut(item.Description)),
-            },
             _ => item,
         };
     }
 
-    public object? ConvertBack(
+    public object ConvertBack(
         object? value,
         Type targetType,
         object? parameter,

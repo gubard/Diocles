@@ -9,7 +9,6 @@
   xmlns:in="clr-namespace:Inanna.Models;assembly=Inanna"
   xmlns:hi="clr-namespace:Inanna.Helpers;assembly=Inanna"
   xmlns:hm="clr-namespace:Hestia.Contract.Models;assembly=Hestia.Contract"
-  xmlns:md="clr-namespace:LiveMarkdown.Avalonia;assembly=LiveMarkdown.Avalonia"
   xmlns:s="clr-namespace:Inanna.Converters;assembly=Inanna"
   xmlns:ip="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
   xmlns:is="clr-namespace:Inanna.Services;assembly=Inanna"
@@ -73,14 +72,11 @@
       IsVisible="{Binding Item.Description, Converter={x:Static s:IsNotNullOrWhiteSpaceConverter.Instance}}"
       Header="{DynamicResource Lang.Description}"
     >
-      <Panel>
-        <SelectableTextBlock
-          Classes="text-wrap"
-          IsVisible="{Binding Item.DescriptionType, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static hm:DescriptionType.PlainText}}"
-          Text="{Binding Item.Description}"
-        />
-        <md:MarkdownRenderer MarkdownBuilder="{Binding Item.MarkdownBuilder}" />
-      </Panel>
+      <SelectableTextBlock
+        Classes="text-wrap"
+        IsVisible="{Binding Item.DescriptionType, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static hm:DescriptionType.PlainText}}"
+        Text="{Binding Item.Description}"
+      />
     </Expander>
 
     <Expander

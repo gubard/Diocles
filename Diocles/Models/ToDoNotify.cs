@@ -11,7 +11,6 @@ using Hestia.Contract.Models;
 using Hestia.Contract.Services;
 using Inanna.Helpers;
 using Inanna.Models;
-using LiveMarkdown.Avalonia;
 using IServiceProvider = Gaia.Services.IServiceProvider;
 
 namespace Diocles.Models;
@@ -33,7 +32,6 @@ public sealed partial class ToDoNotify
         _annuallyDays = [];
         Commands = dioclesCommands.CreateCommands(this);
         MultiCommands = dioclesCommands.CreateMultiCommands(_children);
-        MarkdownBuilder = new();
     }
 
     public Guid Id { get; }
@@ -45,7 +43,6 @@ public sealed partial class ToDoNotify
     public IEnumerable<int> MonthlyDays => _monthlyDays;
     public IEnumerable<DayOfYear> AnnuallyDays => _annuallyDays;
     public ToDoNotify ActualItem => Type == ToDoType.Reference ? Reference ?? this : this;
-    public ObservableStringBuilder MarkdownBuilder { get; }
 
     [ObservableProperty]
     public partial string Name { get; set; } = string.Empty;
@@ -187,13 +184,6 @@ public sealed partial class ToDoNotify
 
         switch (e.PropertyName)
         {
-            case nameof(Description):
-            case nameof(DescriptionType):
-            {
-                UpdateMarkdown();
-
-                break;
-            }
             case nameof(Type):
             case nameof(Reference):
             {
@@ -227,14 +217,4 @@ public sealed partial class ToDoNotify
 
     [ObservableProperty]
     private bool _isDrag;
-
-    private void UpdateMarkdown()
-    {
-        MarkdownBuilder.Clear();
-
-        if (DescriptionType == DescriptionType.Markdown)
-        {
-            MarkdownBuilder.Append(Description);
-        }
-    }
 }
