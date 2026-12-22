@@ -7,9 +7,9 @@
     <LangVersion>preview</LangVersion>
   </PropertyGroup>
 
-  <ItemGroup>
+  <!--<ItemGroup>
     <PackageReference Include="LiveMarkdown.Avalonia" Version="3.2.0" />
-  </ItemGroup>
+  </ItemGroup>-->
 
   <ItemGroup>
     <ProjectReference Include="..\..\Hestia\Hestia.Contract\Hestia.Contract.csproj" />
