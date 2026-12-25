@@ -321,13 +321,10 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
 
         foreach (var dir in dirs)
         {
-            request.Creates.Add(
-                dir,
-                _files
-                    .Where(x => x.Status == FileObjectNotifyStatus.Added)
-                    .Select(x => x.ToFileObject())
-                    .ToArray()
-            );
+            request.Creates = _files
+                .Where(x => x.Status == FileObjectNotifyStatus.Added)
+                .Select(x => x.ToFileObject(Path.Combine(dir, x.Name)))
+                .ToArray();
         }
 
         request.Deletes = _files
@@ -552,7 +549,7 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
 
                             var file = new FileObjectNotify(Guid.NewGuid())
                             {
-                                Name = $"{addBarcodeFile.FileName}.png",
+                                Path = $"{addBarcodeFile.FileName}.png",
                                 Data = data,
                                 Description = string.Empty,
                                 Dir = _filesDir,
@@ -621,7 +618,7 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
 
                     addFiles[index] = new(Guid.NewGuid())
                     {
-                        Name = file.Name,
+                        Path = file.Name,
                         Data = data,
                         Description = string.Empty,
                         Dir = _filesDir,
@@ -644,16 +641,19 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
         SetValidation(nameof(WeeklyDays), () => _toDoValidator.Validate(this, nameof(WeeklyDays)));
         SetValidation(nameof(Reference), () => _toDoValidator.Validate(this, nameof(Reference)));
 
-        SetValidation(nameof(Description), () =>
-            _toDoValidator.Validate(Description, nameof(Description))
+        SetValidation(
+            nameof(Description),
+            () => _toDoValidator.Validate(Description, nameof(Description))
         );
 
-        SetValidation(nameof(AnnuallyDays), () =>
-            _toDoValidator.Validate(this, nameof(AnnuallyDays))
+        SetValidation(
+            nameof(AnnuallyDays),
+            () => _toDoValidator.Validate(this, nameof(AnnuallyDays))
         );
 
-        SetValidation(nameof(MonthlyDays), () =>
-            _toDoValidator.Validate(this, nameof(MonthlyDays))
+        SetValidation(
+            nameof(MonthlyDays),
+            () => _toDoValidator.Validate(this, nameof(MonthlyDays))
         );
     }
 
