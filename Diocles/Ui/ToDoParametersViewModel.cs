@@ -512,15 +512,18 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
     }
 
     [RelayCommand]
-    private void SetCurrentDateToDueDate()
+    private async Task SetCurrentDateToDueDateAsync(CancellationToken ct)
     {
-        WrapCommand(() => Dispatcher.UIThread.Post(() => DueDate = DateTime.Now.ToDateOnly()));
+        await WrapCommandAsync(
+            () => Dispatcher.UIThread.Post(() => DueDate = DateTime.Now.ToDateOnly()),
+            ct
+        );
     }
 
     [RelayCommand]
-    private void SetCurrentDateToName()
+    private async Task SetCurrentDateToNameAsync(CancellationToken ct)
     {
-        WrapCommand(() => Dispatcher.UIThread.Post(() => Name = $"{DateTime.Now}"));
+        await WrapCommandAsync(() => Dispatcher.UIThread.Post(() => Name = $"{DateTime.Now}"), ct);
     }
 
     [RelayCommand]
@@ -570,19 +573,22 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
     }
 
     [RelayCommand]
-    private void DeleteFile(FileObjectNotify file)
+    private async Task DeleteFileAsync(FileObjectNotify file, CancellationToken ct)
     {
-        WrapCommand(() =>
-        {
-            if (file.Status == FileObjectNotifyStatus.Added)
+        await WrapCommandAsync(
+            () =>
             {
-                Dispatcher.UIThread.Post(() => _files.Remove(file));
-            }
-            else
-            {
-                Dispatcher.UIThread.Post(() => file.Status = FileObjectNotifyStatus.Deleted);
-            }
-        });
+                if (file.Status == FileObjectNotifyStatus.Added)
+                {
+                    Dispatcher.UIThread.Post(() => _files.Remove(file));
+                }
+                else
+                {
+                    Dispatcher.UIThread.Post(() => file.Status = FileObjectNotifyStatus.Deleted);
+                }
+            },
+            ct
+        );
     }
 
     [RelayCommand]
@@ -641,19 +647,16 @@ public sealed partial class ToDoParametersViewModel : ParametersViewModelBase, I
         SetValidation(nameof(WeeklyDays), () => _toDoValidator.Validate(this, nameof(WeeklyDays)));
         SetValidation(nameof(Reference), () => _toDoValidator.Validate(this, nameof(Reference)));
 
-        SetValidation(
-            nameof(Description),
-            () => _toDoValidator.Validate(Description, nameof(Description))
+        SetValidation(nameof(Description), () =>
+            _toDoValidator.Validate(Description, nameof(Description))
         );
 
-        SetValidation(
-            nameof(AnnuallyDays),
-            () => _toDoValidator.Validate(this, nameof(AnnuallyDays))
+        SetValidation(nameof(AnnuallyDays), () =>
+            _toDoValidator.Validate(this, nameof(AnnuallyDays))
         );
 
-        SetValidation(
-            nameof(MonthlyDays),
-            () => _toDoValidator.Validate(this, nameof(MonthlyDays))
+        SetValidation(nameof(MonthlyDays), () =>
+            _toDoValidator.Validate(this, nameof(MonthlyDays))
         );
     }
 

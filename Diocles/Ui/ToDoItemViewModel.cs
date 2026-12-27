@@ -225,13 +225,6 @@ public sealed partial class ToDoItemViewModel
         CancellationToken ct
     )
     {
-        parameters.StartExecute();
-
-        if (parameters.HasErrors)
-        {
-            return Result.Ok;
-        }
-
         var id = Guid.NewGuid();
         var settings = parameters.CreateSettings();
         var create = parameters.CreateShortToDo(id, Item.Id);

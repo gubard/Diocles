@@ -179,13 +179,6 @@ public sealed partial class RootToDosViewModel
         CancellationToken ct
     )
     {
-        parameters.StartExecute();
-
-        if (parameters.HasErrors)
-        {
-            return Result.Ok;
-        }
-
         var id = Guid.NewGuid();
         var settings = parameters.CreateSettings();
         var create = parameters.CreateShortToDo(id, null);

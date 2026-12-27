@@ -108,7 +108,11 @@
           />
 
           <Grid ColumnDefinitions="*,Auto">
-            <TextBox x:Name="NameTextBox" Classes="clear-all select-all text-wrap" Text="{Binding Name}" />
+            <TextBox
+              x:Name="NameTextBox"
+              Classes="clear-all select-all text-wrap"
+              Text="{Binding Name}"
+            />
             <Button
               Grid.Column="1"
               Classes="align-right-top m-5"
