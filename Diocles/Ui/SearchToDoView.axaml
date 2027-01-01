@@ -19,7 +19,7 @@
 
       <TextBlock Classes="field" Text="{DynamicResource Lang.Type}" />
       <ListBox
-        Classes="enum"
+        Classes="enum horizontal-wrap"
         SelectedItems="{Binding Types}"
         ItemsSource="{h:EnumValues {x:Type m:ToDoType}}"
       />
